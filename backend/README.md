@@ -43,6 +43,9 @@ are different. Never swap them without a separate ingestion/feature design.
   (identical validation/persistence code path).
 - Legacy firmware adapter (single-`voltage` frame → PRD cell contract).
 - Simulated ESP32 publisher: `scripts/simulate_publisher.py`.
+- Firebase RTDB mirror for the demo viewer app:
+  `scripts/firebase_exporter.py` (optional, compose profile `firebase`;
+  setup and data contract in `docs/FIREBASE_EXPORTER.md`).
 - Ingestion counters: `GET /api/v1/health/ingestion`.
 
 **Phase 3 — Historical queries**

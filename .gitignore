@@ -15,6 +15,11 @@ data/*.db
 .env.*
 !.env.example
 
+# Firebase service-account JSON for the RTDB exporter
+# (docs/FIREBASE_EXPORTER.md). It grants full Admin SDK access to the
+# database, so it must never be committed.
+secrets/
+
 # Machine-local logs (pipeline, Grafana, the JSON API) are state,
 # not source. Nothing under logs/ is tracked.
 logs/

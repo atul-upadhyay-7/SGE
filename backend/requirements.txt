@@ -47,3 +47,10 @@ joblib==1.5.2
 
 # Stored-snapshot PDF export
 reportlab==4.4.10
+
+# Firebase Admin SDK: only scripts/firebase_exporter.py uses it (the RTDB
+# mirror for the demo viewer app, compose profile "firebase"). It is in
+# this file rather than an extra requirements file so the one backend
+# image can run the exporter service; the import stays lazy, so nothing
+# else pays for it at runtime.
+firebase-admin==7.8.0

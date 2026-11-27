@@ -248,6 +248,14 @@ the demo fleet so the Live Monitoring dashboard stays live in real time. The `de
 profile additionally provides `demo-publisher`, a synthetic MQTT replay with
 injected faults that stands in for the ESP32.
 
+To feed the Firebase-based demo viewer app (Google sign-in, reads the
+Realtime Database directly), the optional `firebase` profile runs
+`firebase-exporter`, which mirrors Postgres telemetry into RTDB as the
+only writer allowed by the published security rules. One-time console
+setup (service-account key, database URL, member UIDs), the data contract
+and the failure semantics are in
+[docs/FIREBASE_EXPORTER.md](docs/FIREBASE_EXPORTER.md).
+
 Without Docker (host path): create the schema with
 `alembic upgrade head` (from `backend/`), run
 `python scripts/seed_if_empty.py`, start the backend
