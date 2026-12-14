@@ -309,9 +309,10 @@ export function BatteryHealthPage() {
               )}
             </p>
             <p className="muted detail-note">
-              No confidence interval is shown: the active model does not publish a
-              validated uncertainty estimate, and the UI must not invent one
-              (PRD §4.6).
+              Predicted SoH is reported as a point estimate (no SoH confidence
+              interval is invented by the UI, PRD §4.6), while Estimated RUL
+              above reports the trajectory P10–P90 spread across matching
+              reference curves.
             </p>
           </>
         )}

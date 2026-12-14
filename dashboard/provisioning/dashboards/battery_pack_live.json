@@ -28,10 +28,17 @@
         {
           "target": "table:live_pack_status",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
-      "id": 1
+      "id": 1,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "type": "table",
@@ -46,10 +53,17 @@
         {
           "target": "table:live_pack_cells",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
-      "id": 2
+      "id": 2,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "type": "table",
@@ -64,10 +78,17 @@
         {
           "target": "table:live_pack_alerts",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
-      "id": 3
+      "id": 3,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "type": "timeseries",
@@ -82,7 +103,10 @@
         {
           "target": "live_soh_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -97,7 +121,11 @@
           }
         }
       },
-      "id": 4
+      "id": 4,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "type": "timeseries",
@@ -112,7 +140,10 @@
         {
           "target": "live_voltage_spread_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -127,7 +158,11 @@
           }
         }
       },
-      "id": 5
+      "id": 5,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "type": "timeseries",
@@ -142,7 +177,10 @@
         {
           "target": "live_resistance_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -157,7 +195,11 @@
           }
         }
       },
-      "id": 6
+      "id": 6,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "type": "timeseries",
@@ -172,7 +214,10 @@
         {
           "target": "live_temperature_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -187,7 +232,11 @@
           }
         }
       },
-      "id": 7
+      "id": 7,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "type": "timeseries",
@@ -202,7 +251,10 @@
         {
           "target": "live_voltage_end_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -217,7 +269,11 @@
           }
         }
       },
-      "id": 8
+      "id": 8,
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     }
   ]
 }

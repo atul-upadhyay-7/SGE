@@ -38,6 +38,7 @@ import {
   formatDateTime,
   formatDuration,
   formatHourBucket,
+  formatMetric,
   fromDatetimeLocal,
   relativeTime,
 } from "@/utils/format";
@@ -739,7 +740,7 @@ function StatTable({
             <tr key={row.label}>
               <td>{row.label}</td>
               {keys.map((k) => (
-                <td key={k}>{row.stats?.[k] ?? "—"}</td>
+                <td key={k}>{formatMetric(row.stats?.[k])}</td>
               ))}
             </tr>
           ))}
@@ -808,8 +809,8 @@ function EventTable({ rows }: { rows: ReportEventRow[] }) {
                 <SeverityPill severity={event.severity} />
               </td>
               <td>{event.affected_cell ?? "—"}</td>
-              <td>{event.observed_value ?? "—"}</td>
-              <td>{event.expected_value ?? event.threshold ?? "—"}</td>
+              <td>{formatMetric(event.observed_value)}</td>
+              <td>{formatMetric(event.expected_value ?? event.threshold)}</td>
               <td>{formatDuration(event.duration_seconds)}</td>
               <td>
                 <StatusPill status={event.status} />

@@ -139,57 +139,68 @@ def health():
     return "OK"
 
 
-@app.route("/search", methods=["POST"])
-def search():
-    body = request.get_json(silent=True) or {}
-    target = body.get("target", "") or body.get("query", "")
+def _resolve_search_target(target):
+    """Resolve metric/variable query strings for SimpleJSON and simpod-json."""
     conn = get_db()
     try:
         if target == "groups":
             try:
                 cols = [r[1] for r in conn.execute("PRAGMA table_info([nasa_ml_dataset])").fetchall()]
                 if "group" in cols:
-                    groups = [
+                    return [
                         r[0] for r in conn.execute(
                             "SELECT DISTINCT [group] FROM nasa_ml_dataset WHERE [group] IS NOT NULL ORDER BY [group]"
                         ).fetchall()
                     ]
-                    return jsonify(groups)
             except Exception:
                 pass
-            return jsonify([])
-        elif target == "cells" or target.startswith("cells"):
-            if ":" in target:
-                grp = target.split(":", 1)[1]
-                # "cells:$group" arrives as "cells:All" when the group
-                # selector is on All; that means no group filter.
-                try:
-                    cols = [r[1] for r in conn.execute("PRAGMA table_info([nasa_ml_dataset])").fetchall()]
+            return []
+        if target == "cells" or target.startswith("cells"):
+            try:
+                cols = [r[1] for r in conn.execute("PRAGMA table_info([nasa_ml_dataset])").fetchall()]
+                if ":" in target:
+                    grp = target.split(":", 1)[1]
+                    # "cells:$group" arrives as "cells:All" when the group
+                    # selector is on All; that means no group filter.
                     if "group" in cols and grp not in ("", "All", "$group"):
-                        cells = [
+                        return [
                             r[0] for r in conn.execute(
                                 "SELECT DISTINCT cell_id FROM nasa_ml_dataset WHERE [group] = ? ORDER BY cell_id",
                                 (grp,)
                             ).fetchall()
                         ]
-                    else:
-                        cells = [
-                            r[0] for r in conn.execute(
-                                "SELECT DISTINCT cell_id FROM nasa_ml_dataset WHERE cell_id IS NOT NULL ORDER BY cell_id"
-                            ).fetchall()
-                        ]
-                except Exception:
-                    cells = []
-            else:
-                cells = [
+                return [
                     r[0] for r in conn.execute(
                         "SELECT DISTINCT cell_id FROM nasa_ml_dataset WHERE cell_id IS NOT NULL ORDER BY cell_id"
                     ).fetchall()
                 ]
-            return jsonify(cells)
+            except Exception:
+                return []
     finally:
         conn.close()
-    return jsonify(TARGETS + ["groups", "cells"])
+    return TARGETS + ["groups", "cells"]
+
+
+@app.route("/search", methods=["POST"])
+@app.route("/metrics", methods=["POST"])
+def search():
+    body = request.get_json(silent=True) or {}
+    target = body.get("target", "") or body.get("query", "")
+    return jsonify(_resolve_search_target(str(target)))
+
+
+@app.route("/variable", methods=["POST"])
+def variable():
+    body = request.get_json(silent=True) or {}
+    payload = body.get("payload")
+    if isinstance(payload, dict):
+        target = payload.get("target", "") or payload.get("query", "")
+    elif isinstance(payload, str):
+        target = payload
+    else:
+        target = body.get("target", "") or body.get("query", "")
+    items = _resolve_search_target(str(target))
+    return jsonify([{"__text": item, "__value": item} for item in items])
 
 
 @app.route("/query", methods=["POST"])

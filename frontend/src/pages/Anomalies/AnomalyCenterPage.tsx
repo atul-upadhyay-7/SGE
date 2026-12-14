@@ -34,6 +34,7 @@ import {
   formatDateTime,
   formatDuration,
   formatHourBucket,
+  formatMetric,
   fromDatetimeLocal,
   toDatetimeLocal,
 } from "@/utils/format";
@@ -604,8 +605,8 @@ function AnomalyRow({
       </td>
       <td>{event.affected_cell ?? "—"}</td>
       <td>{event.recurrence_count ?? 1}</td>
-      <td>{event.observed_value ?? "—"}</td>
-      <td>{event.expected_value ?? event.threshold ?? "—"}</td>
+      <td>{formatMetric(event.observed_value)}</td>
+      <td>{formatMetric(event.expected_value ?? event.threshold)}</td>
       <td>{formatDuration(event.duration_seconds)}</td>
       <td>
         <StatusPill status={event.status} />

@@ -38,6 +38,7 @@ import type {
 import {
   formatDateTime,
   formatDuration,
+  formatMetric,
   relativeTime,
 } from "@/utils/format";
 
@@ -130,13 +131,13 @@ export function AnomalyDetailsPage() {
             <div className="kpi-grid">
               <KpiCard
                 label="Observed value"
-                value={event.observed_value ?? "—"}
+                value={formatMetric(event.observed_value)}
               />
               <KpiCard
                 label="Expected value"
-                value={event.expected_value ?? "—"}
+                value={formatMetric(event.expected_value)}
               />
-              <KpiCard label="Threshold" value={event.threshold ?? "—"} />
+              <KpiCard label="Threshold" value={formatMetric(event.threshold)} />
               <KpiCard
                 label="Deviation"
                 value={deviation(event)}

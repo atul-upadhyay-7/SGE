@@ -93,3 +93,14 @@ export function formatPercent(value: number | null | undefined): string {
   if (!Number.isFinite(number)) return "—";
   return `${number.toFixed(1)}%`;
 }
+
+/** Format a numeric measurement cleanly without IEEE-754 trailing noise. */
+export function formatMetric(
+  value: number | null | undefined,
+  decimals = 3,
+): string {
+  if (value === null || value === undefined) return "—";
+  const number = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(number)) return "—";
+  return String(Number(number.toFixed(decimals)));
+}

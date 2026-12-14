@@ -86,10 +86,10 @@ async def main() -> None:
                 ModelRegistry(
                     model_name="soh_window_all",
                     model_version=MODEL_VERSION,
-                    artifact_path="models/soh_window_all.joblib",
+                    artifact_path="models/soh_window_all.ubj",
                     feature_schema_version=FEATURE_SCHEMA,
                     training_dataset_version="NASA-B0005-B0053",
-                    metrics={"mae": 0.019, "rmse": 0.027, "r2": 0.94},
+                    metrics={"mae": 0.0093, "rmse": 0.0124, "r2": 0.986},
                     is_active=True,
                     created_at=now - timedelta(days=9),
                 ),

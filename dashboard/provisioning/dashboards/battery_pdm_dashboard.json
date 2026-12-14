@@ -14,8 +14,14 @@
         "name": "group",
         "label": "Group",
         "type": "query",
-        "datasource": "Battery PDM",
-        "query": "groups",
+        "datasource": {
+          "type": "simpod-json-datasource",
+          "uid": "battery-pdm-ds"
+        },
+        "query": {
+          "query": "groups",
+          "refId": "StandardVariableQuery"
+        },
         "includeAll": true,
         "allValue": "All",
         "current": {
@@ -23,14 +29,21 @@
           "text": "All",
           "value": "All"
         },
-        "refresh": 1
+        "refresh": 1,
+        "definition": "groups"
       },
       {
         "name": "cell",
         "label": "Cell",
         "type": "query",
-        "datasource": "Battery PDM",
-        "query": "cells:$group",
+        "datasource": {
+          "type": "simpod-json-datasource",
+          "uid": "battery-pdm-ds"
+        },
+        "query": {
+          "query": "cells:$group",
+          "refId": "StandardVariableQuery"
+        },
         "includeAll": true,
         "allValue": "All",
         "current": {
@@ -38,7 +51,8 @@
           "text": "All",
           "value": "All"
         },
-        "refresh": 1
+        "refresh": 1,
+        "definition": "cells:$group"
       }
     ]
   },
@@ -55,7 +69,7 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "### Protocol: Trained on vs. Tested on\n\n- **Model**: `soh_xgb_demo` (saved as portable XGBoost booster `soh_xgb_demo.ubj` + `soh_xgb_demo.json`)\n- **Trained on**: Cell **B0006** - held out from the demo replay\n- **Tested on (live replay)**: **B0005**, **B0007**, **B0018** (replayed as a 3-cell series pack)\n- **Evaluation**: leave-one-cell-out. Held-out error, the Coulomb baseline and the constant-mean baseline are read from the database into the **Model Summary** panel below.\n- **Retirement threshold**: 80% SOH (discharge-index count, not raw cycles)"
+        "content": "### Protocol: Trained on vs. Tested on\n\n- **Model**: `soh_xgb_demo` (saved as portable `WindowHybrid` booster `soh_xgb_demo.ubj` + `soh_xgb_demo.json`)\n- **Trained on**: Non-demo constant-current cells (`B0006`, `B0029`\u2013`B0032`, `B0053`) \u2014 held out from the demo replay\n- **Tested on (live replay)**: **B0005**, **B0007**, **B0018** (replayed as a 3-cell series pack)\n- **Evaluation**: leave-one-cell-out. Held-out error, the Coulomb baseline and the constant-mean baseline are read from the database into the **Model Summary** panel below.\n- **Retirement threshold**: 80% SOH (discharge-index count, not raw cycles)"
       }
     },
     {
@@ -72,7 +86,10 @@
         {
           "target": "table:stat_latest_soh",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -99,6 +116,10 @@
             "mode": "thresholds"
           }
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -115,7 +136,10 @@
         {
           "target": "table:stat_discharges_left",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -124,6 +148,10 @@
             "mode": "palette-classic"
           }
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -140,7 +168,10 @@
         {
           "target": "table:stat_held_out_error",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -151,6 +182,10 @@
             "mode": "fixed"
           }
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -167,7 +202,10 @@
         {
           "target": "table:stat_baseline_error",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -178,6 +216,10 @@
             "mode": "fixed"
           }
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -194,7 +236,10 @@
         {
           "target": "soh_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -228,6 +273,10 @@
             "mode": "palette-classic"
           }
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -244,7 +293,10 @@
         {
           "target": "capacity_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -258,6 +310,10 @@
             "mode": "palette-classic"
           }
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -274,7 +330,10 @@
         {
           "target": "soh_predicted_vs_actual",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -305,6 +364,10 @@
             ]
           }
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -322,7 +385,10 @@
         {
           "target": "rul_range_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -333,6 +399,10 @@
           },
           "unit": "short"
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -349,9 +419,16 @@
         {
           "target": "table:model_summary",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
-      ]
+      ],
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "id": 11,
@@ -368,15 +445,22 @@
         {
           "target": "table:rul_range",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
-      ]
+      ],
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "id": 12,
       "type": "timeseries",
-      "title": "Anomaly: Residual (SOH – Predicted) with Robust Bounds",
-      "description": "Dashed bounds are median ± 3.5 × MAD. A point beyond the bounds is a cell-specific departure. Flagged events are overlaid as markers.",
+      "title": "Anomaly: Residual (SOH \u2013 Predicted) with Robust Bounds",
+      "description": "Dashed bounds are median \u00b1 3.5 \u00d7 MAD. A point beyond the bounds is a cell-specific departure. Flagged events are overlaid as markers.",
       "gridPos": {
         "x": 0,
         "y": 30,
@@ -387,12 +471,18 @@
         {
           "target": "anomaly_residual_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         },
         {
           "target": "anomaly_flagged_events",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -403,13 +493,17 @@
           },
           "unit": "percent"
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
       "id": 13,
       "type": "timeseries",
       "title": "Anomaly: Trailing Fade Rate and Knee Threshold",
-      "description": "A knee is a rising fade rate crossing the median+3×MAD threshold.",
+      "description": "A knee is a rising fade rate crossing the median+3\u00d7MAD threshold.",
       "gridPos": {
         "x": 12,
         "y": 30,
@@ -420,12 +514,18 @@
         {
           "target": "anomaly_fade_rate_by_cycle",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         },
         {
           "target": "anomaly_flagged_events",
           "type": "timeserie",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
       ],
       "fieldConfig": {
@@ -437,6 +537,10 @@
           "unit": "percent",
           "min": 0
         }
+      },
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
       }
     },
     {
@@ -454,9 +558,16 @@
         {
           "target": "table:anomaly_summary",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
-      ]
+      ],
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     },
     {
       "id": 15,
@@ -473,9 +584,16 @@
         {
           "target": "table:anomaly_events",
           "type": "table",
-          "datasource": "Battery PDM"
+          "datasource": {
+            "type": "simpod-json-datasource",
+            "uid": "battery-pdm-ds"
+          }
         }
-      ]
+      ],
+      "datasource": {
+        "type": "simpod-json-datasource",
+        "uid": "battery-pdm-ds"
+      }
     }
   ],
   "time": {

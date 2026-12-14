@@ -119,4 +119,23 @@ Six structural loopholes caused the model to **memorize cell curves** rather tha
 - **Root Test Suite (`sge-bms-api` + `sge-api`):** `324 passed, 1 skipped` in `sge-bms-api` (`test_grafana_api.py` skipped due to missing `flask`), and `17 passed` for `tests/test_grafana_api.py` in `sge-api`.
 - **Backend Test Suite (`sge-bms-api` + Compose Postgres, `BMS_REQUIRE_DB=true`):** Exited `0` with all `281` test dots passing (`100%`).
 - **Lint (`ruff check .`):** `All checks passed!`.
-- **Frontend (`node:22-alpine`):** `vitest run` (`6` files, `14` tests passed), `tsc -b`, and `vite build` succeeded.
+- **Frontend (`node:22-alpine`):** `vitest run` (`6` files, `15` tests passed), `tsc -b`, and `vite build` succeeded.
+
+---
+
+## 5. Full Browser, Telemetry Simulator & Grafana Audit Fixes
+
+During end-to-end interactive verification in a live browser (`http://127.0.0.1:5173/` and `http://127.0.0.1:3050/`), several runtime and UI defects were identified and fixed:
+
+1. **Stale Demo DB State & Simulator Voltage-Jump Storm (`backend/scripts/simulate_publisher.py`, `scripts/seed_demo_data.py`):**
+   - **Problem:** Persisted demo database cycles (`PACK-EV-04`, `PACK-FORK-03`, `PACK-SOLAR-02`, `PACK-UPS-01`) were stale (`16d ago`) with `ModelRegistry` pointing to the legacy `.joblib` path (`mae: 0.019`). Meanwhile, `simulate_publisher.py` sampled `base_v = random.uniform(3.75, 4.05)` every second, triggering continuous false `cell_voltage_jump` critical alarms across all 4 packs.
+   - **Fix:** Switched `build_payload()` to a smooth continuous sinusoidal charge/discharge waveform (`--chaos` remains explicit fault injection), updated `seed_demo_data.py` to reference `models/soh_window_all.ubj` (`mae: 0.0093`), and reset the local demo volume cleanly (`3h ago` cycles, anomalies resolved cleanly).
+2. **Anomaly Duration & Float Precision (`backend/app/services/anomaly_detection_service.py`):**
+   - **Problem:** Extending an existing open anomaly computed `duration_seconds` only across the recent `DETECT_WINDOW` (`~3.5s` across a 16-day `detected_at`/`last_detected_at` span) and stored raw IEEE-754 floats (`0.9769999999999968`).
+   - **Fix:** Anchored `duration_seconds` to `prior.detected_at` when extending open events and rounded persisted metric values via `_round_metric()` (`4` decimals).
+3. **Grafana `Battery PDM (Grafana)` Variable `404` & `No data` Routing (`dashboard/grafana_api.py`, `dashboard/provisioning/dashboards/battery_pdm_dashboard.json`, `battery_pack_live.json`):**
+   - **Problem:** `simpod-json-datasource` in Grafana 11 sent `POST /variable` (`404 Not Found`) and routed panels with legacy string `"datasource": "Battery PDM"` to the default `BMS PostgreSQL` datasource (`{"results":{}}`).
+   - **Fix:** Added `@app.route("/variable", methods=["POST"])` and `@app.route("/metrics", methods=["POST"])` to `dashboard/grafana_api.py`, replaced legacy datasource strings with explicit `{"type": "simpod-json-datasource", "uid": "battery-pdm-ds"}` panel/target/variable bindings plus `StandardVariableQuery` queries, and updated the `soh_xgb_demo` description panel. All 14 panels and `Group`/`Cell` dropdowns now load live data with `0` errors.
+4. **Frontend Formatting, Layout & Copy (`frontend/src/`):**
+   - Added `formatMetric()` (`format.ts`) across `AnomalyDetailsPage.tsx`, `AnomalyCenterPage.tsx`, and `ReportsPage.tsx` (`StatTable` & `EventTable`) to eliminate 16-digit float overflows.
+   - Fixed SVG `StackedBarChart` / `LineChart` axis-unit overlap (`Charts.tsx`), added `min-width: 0` grid containment & `overflow-wrap: anywhere` (`index.css`), clarified SoH point-estimate vs RUL `P10–P90` copy (`BatteryHealthPage.tsx`), and displayed `Baseline reference cycles` (`15` of `263` total) on `ValidationPage.tsx`.

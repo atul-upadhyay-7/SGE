@@ -359,17 +359,17 @@ class AnomalyDetector:
         for detection in detections:
             key = (detection.anomaly_type, detection.affected_cell)
             prior = existing.get(key)
-            detected_at = _detected_at(detection, samples_asc, now)
+            detected_at = prior.detected_at if prior else _detected_at(detection, samples_asc, now)
             duration = max((now - detected_at).total_seconds(), 0.0)
             fields = {
                 "device_id": device.device_id,
                 "anomaly_type": detection.anomaly_type,
                 "affected_cell": detection.affected_cell,
                 "severity": detection.severity,
-                "observed_value": detection.observed_value,
-                "expected_value": detection.expected_value,
-                "threshold": detection.threshold,
-                "detected_at": prior.detected_at if prior else detected_at,
+                "observed_value": _round_metric(detection.observed_value),
+                "expected_value": _round_metric(detection.expected_value),
+                "threshold": _round_metric(detection.threshold),
+                "detected_at": detected_at,
                 "last_detected_at": now,
                 "duration_seconds": (
                     max(duration, prior.duration_seconds) if prior else duration
@@ -426,6 +426,13 @@ def _spread(cells: list | None) -> float | None:
     if len(values) < 2:
         return None
     return max(values) - min(values)
+
+
+def _round_metric(value: float | None) -> float | None:
+    """Round persisted rule metrics to 4 decimals to suppress IEEE-754 noise."""
+    if value is None:
+        return None
+    return round(float(value), 4)
 
 
 def thresholds_gap_floor() -> float:

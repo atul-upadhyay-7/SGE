@@ -40,8 +40,12 @@ def _configure_event_loop() -> None:
 
 def build_payload(device_id: str, cell_count: int, seq: int, chaos: float) -> dict:
     now = datetime.now(UTC)
-    base_v = random.uniform(3.75, 4.05)
-    cells = [round(base_v + random.uniform(-0.015, 0.015), 3) for _ in range(cell_count)]
+    # Use a smooth continuous discharge/charge waveform per device so consecutive
+    # 1 Hz samples never emit spurious voltage-jump critical alerts unless --chaos
+    # explicitly injects a fault.
+    phase = (sum(ord(c) for c in device_id) % 36) / 6.0
+    base_v = 3.72 + 0.30 * math.sin(seq / 180.0 + phase) + random.uniform(-0.004, 0.004)
+    cells = [round(base_v + random.uniform(-0.012, 0.012), 3) for _ in range(cell_count)]
 
     # In the demo fleet scenario, PACK-UPS-01 has a weak cell 7 that sags slightly
     if device_id == "PACK-UPS-01" and cell_count >= 7:

@@ -193,6 +193,12 @@ def test_cell_variable_chains_to_group_in_search():
     assert "B0007" in g1
     assert "B0018" in g1
 
+    var_resp = client.post(
+        "/variable", json={"payload": {"target": "cells:G1"}}
+    )
+    assert var_resp.status_code == 200
+    assert {"__text": "B0005", "__value": "B0005"} in var_resp.get_json()
+
 
 def test_cell_dropdown_filters_table_panels():
     """

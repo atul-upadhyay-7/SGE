@@ -366,6 +366,10 @@ input:focus {
   gap: var(--gap);
 }
 
+.grid > * {
+  min-width: 0;
+}
+
 .grid--2 {
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
@@ -373,6 +377,7 @@ input:focus {
 /* ---- KPI ---- */
 .kpi {
   --tone: #525252;
+  min-width: 0;
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -418,6 +423,7 @@ input:focus {
   font-weight: 650;
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
   margin-top: 5px;
 }
 

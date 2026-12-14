@@ -115,6 +115,13 @@ function ValidationReportView({ report }: { report: ValidationReport }) {
           tone="info"
         />
         <KpiCard label="Cycles scored" value={summary.scored_rows} />
+        {summary.reference_rows > 0 && (
+          <KpiCard
+            label="Baseline reference cycles"
+            value={summary.reference_rows}
+            hint={`of ${summary.total_rows} total discharges`}
+          />
+        )}
         <KpiCard
           label="Cycles refused"
           value={summary.refused_rows}

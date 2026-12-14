@@ -112,7 +112,7 @@ export function StackedBarChart({
     );
   }
 
-  const padding = { top: 12, right: 12, bottom: 40, left: 44 };
+  const padding = { top: 24, right: 12, bottom: 40, left: 48 };
   const width = 720;
   const plotW = width - padding.left - padding.right;
   const plotH = height - padding.top - padding.bottom;
@@ -138,8 +138,8 @@ export function StackedBarChart({
       >
         {unit && (
           <text
-            x={padding.left - 34}
-            y={padding.top + 4}
+            x={padding.left}
+            y={13}
             textAnchor="start"
             className="chart__axis chart__axis--unit"
           >
@@ -321,7 +321,7 @@ export function LineChart({
   const hi = yMax ?? Math.max(...ys);
   const ySpan = hi - lo || 1;
 
-  const padding = { top: 12, right: 16, bottom: 40, left: 52 };
+  const padding = { top: 24, right: 16, bottom: 40, left: 56 };
   const width = 720;
   const plotW = width - padding.left - padding.right;
   const plotH = height - padding.top - padding.bottom;
@@ -354,8 +354,8 @@ export function LineChart({
       >
         {unit && (
           <text
-            x={padding.left - 40}
-            y={padding.top + 4}
+            x={padding.left}
+            y={13}
             textAnchor="start"
             className="chart__axis chart__axis--unit"
           >
