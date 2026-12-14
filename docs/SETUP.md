@@ -465,9 +465,9 @@ serving both provisioned dashboards); the ESP32 firmware in `firmware/` is
 <!-- make_report:pack -->
 | Fault | Injected | Rule detection | Isolation Forest | Rule median delay |
 |---|---|---|---|---|
-| cell_sag | 24 | 75.0% | 25.0% | 1.0 |
-| resistance_spike | 24 | 100.0% | 100.0% | 1.0 |
-| thermal | 24 | 100.0% | 70.8% | 8.0 |
+| cell_sag | 24 | 75.0% | 20.8% | 1.0 |
+| resistance_spike | 24 | 100.0% | 95.8% | 1.0 |
+| thermal | 24 | 100.0% | 50.0% | 8.0 |
 
 Clean-pack false alarms at the resistance-spike and thermal thresholds: 0 and 0 over 564 discharges.
 <!-- make_report:pack:end -->

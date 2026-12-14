@@ -81,10 +81,11 @@ def default_model_path():
 class PortablePipeline:
     """Portable pipeline reconstructed from UBJ booster and JSON metadata."""
 
-    def __init__(self, booster, imputer_medians, features):
+    def __init__(self, booster, imputer_medians, features, linear_base=None):
         self.booster = booster
         self.imputer_medians = np.array(imputer_medians, dtype=float)
         self.features = list(features)
+        self.linear_base = linear_base
 
     def predict(self, matrix):
         import xgboost as xgb
@@ -97,7 +98,21 @@ class PortablePipeline:
             inds = np.where(nan_mask)
             X[inds] = np.take(self.imputer_medians, inds[1])
         dmat = xgb.DMatrix(X, feature_names=self.features)
-        return self.booster.predict(dmat)
+        res = self.booster.predict(dmat)
+        if self.linear_base is not None:
+            n_base = int(self.linear_base["n_base"])
+            mean = np.asarray(self.linear_base["scaler_mean"], dtype=float)
+            scale = np.asarray(self.linear_base["scaler_scale"], dtype=float)
+            coef = np.asarray(self.linear_base["coef"], dtype=float)
+            intercept = float(self.linear_base["intercept"])
+            X_base = (X[:, :n_base] - mean) / scale
+            base = X_base @ coef + intercept
+            return np.clip(
+                base + res,
+                float(self.linear_base["clip_low"]),
+                float(self.linear_base["clip_high"]),
+            )
+        return res
 
 
 def load_portable_bundle(path):
@@ -122,7 +137,10 @@ def load_portable_bundle(path):
     booster = xgb.Booster()
     booster.load_model(str(ubj_path))
     pipeline = PortablePipeline(
-        booster, meta["imputer_medians"], meta["features"]
+        booster,
+        meta["imputer_medians"],
+        meta["features"],
+        linear_base=meta.get("linear_base"),
     )
 
     return {

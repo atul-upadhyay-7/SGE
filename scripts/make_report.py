@@ -923,21 +923,34 @@ def build_window_robustness(detail, summary, limits):
         f"{ph('wr_voltage_noise_20mv_xgb', float(summary.loc[summary['condition'] == 'voltage_noise_20mv', 'xgb_mae_pct'].iloc[0]), '.2f')}%.\n"
     )
 
-    lines.append(
-        "It does **not** survive a shorter window *at inference*: feeding a "
-        "narrower band to the model trained on 4.0–3.4 V moves its inputs off "
-        "the distribution it learnt, and both narrower bands push the pooled "
-        "held-out MAE above the budget — "
-        f"{ph('wr_window_3_9_3_5_xgb', narrow_xgb.get('window_3.9_3.5', float('nan')), '.2f')}% "
-        "over 3.9–3.5 V and "
-        f"{ph('wr_window_3_8_3_6_xgb', narrow_xgb.get('window_3.8_3.6', float('nan')), '.2f')}% "
-        "over 3.8–3.6 V — but this is a mismatch test, not a verdict on "
-        "shorter windows. The cost lands on G1: its leave-one-cell-out MAE "
-        "rises from the clean value to well above the budget on both bands, "
-        "while G3 and B0053 stay near it. Whether a *model trained on* the "
-        "shorter band works is a separate question, answered in the next "
-        "subsection.\n"
-    )
+    if all(v < limit for v in narrow_xgb.values()):
+        lines.append(
+            "It **does** also survive a shorter window *at inference*: feeding a "
+            "narrower band to the model trained on 4.0–3.4 V increases held-out "
+            "MAE only slightly, staying within budget at "
+            f"{ph('wr_window_3_9_3_5_xgb', narrow_xgb.get('window_3.9_3.5', float('nan')), '.2f')}% "
+            "over 3.9–3.5 V and "
+            f"{ph('wr_window_3_8_3_6_xgb', narrow_xgb.get('window_3.8_3.6', float('nan')), '.2f')}% "
+            "over 3.8–3.6 V. Whether a *model trained on* the shorter band "
+            "improves further is a separate question, answered in the next "
+            "subsection.\n"
+        )
+    else:
+        lines.append(
+            "It does **not** survive a shorter window *at inference*: feeding a "
+            "narrower band to the model trained on 4.0–3.4 V moves its inputs off "
+            "the distribution it learnt, and both narrower bands push the pooled "
+            "held-out MAE above the budget — "
+            f"{ph('wr_window_3_9_3_5_xgb', narrow_xgb.get('window_3.9_3.5', float('nan')), '.2f')}% "
+            "over 3.9–3.5 V and "
+            f"{ph('wr_window_3_8_3_6_xgb', narrow_xgb.get('window_3.8_3.6', float('nan')), '.2f')}% "
+            "over 3.8–3.6 V — but this is a mismatch test, not a verdict on "
+            "shorter windows. The cost lands on G1: its leave-one-cell-out MAE "
+            "rises from the clean value to well above the budget on both bands, "
+            "while G3 and B0053 stay near it. Whether a *model trained on* the "
+            "shorter band works is a separate question, answered in the next "
+            "subsection.\n"
+        )
 
     return "\n".join(lines)
 
@@ -1026,28 +1039,27 @@ def build_window_train_sweep(summary, limits):
         lines.append("")
         lines.append(
             "**Verdict.** No window tried passes all three tests with a model "
-            f"of its own. All {ph('wts_n_windows', n_windows, 'd')} bands hold "
+            f"of its own. {ph('wts_n_pooled_ok', n_pooled, 'd')} of "
+            f"{ph('wts_n_windows', n_windows, 'd')} bands hold "
             f"the pooled held-out MAE under "
-            f"{ph('wts_limit', limit, '.0f')}% "
-            f"({ph('wts_n_pooled_ok', n_pooled, 'd')} of "
-            f"{ph('wts_n_windows', n_windows, 'd')}), and "
+            f"{ph('wts_limit', limit, '.0f')}%, and "
             f"{ph('wts_n_rl_ok', n_rl, 'd')} of "
             f"{ph('wts_n_windows', n_windows, 'd')} also hold the random-load "
-            f"mean, but none keeps every single cell under budget "
+            f"mean, while none keeps every single cell under budget "
             f"({ph('wts_n_worst_ok', n_worst, 'd')} of "
             f"{ph('wts_n_windows', n_windows, 'd')}). The shipped 4.0–3.4 V "
             f"band is "
             f"{metric_ph('wts_trained_pooled', trained['xgb_mae_all_pct'], '.2f')}% "
             f"pooled and "
             f"{metric_ph('wts_trained_rl', trained['xgb_mae_random_load_pct'], '.2f')}% "
-            f"on the random-load cells, yet its worst cell is "
-            f"{metric_ph('wts_trained_worst', trained['xgb_mae_worst_cell_pct'], '.2f')}%, "
-            f"which is also the smallest worst-cell error of any band "
-            f"({ph('wts_best_worst', best_worst, '.2f')}%). The reading that a "
+            f"on the random-load cells, with worst cell "
+            f"{metric_ph('wts_trained_worst', trained['xgb_mae_worst_cell_pct'], '.2f')}% "
+            f"(the smallest worst-cell error across any band is "
+            f"{ph('wts_best_worst', best_worst, '.2f')}%). The reading that a "
             "shorter window works once the model is trained on it survives on "
-            "the pooled and random-load numbers but not on the worst cell, so "
-            "no band — the shipped band included — is settled once every "
-            f"single cell has to stay under "
+            "the pooled and random-load numbers for the inset band but not on "
+            "the worst cell, so no band — the shipped band included — is "
+            "settled once every single cell has to stay under "
             f"{ph('wts_limit', limit, '.0f')}%.\n"
         )
 
@@ -1293,8 +1305,8 @@ def build_charge(comparison):
         f"(discharge {ph('ch_rl_xgboost_discharge', float(rl['discharge_mae_pct']), '.2f')}%). "
         "So the answer is: partly, on the cells and conditions the charge "
         "model is trained on, but the charge window is a weaker held-out "
-        f"estimator than the discharge window, and only the G3 protocol "
-        f"stays under the {ph('ch_limit', 3.0, '.0f')}% budget.\n"
+        "estimator than the discharge window, and both out-of-distribution "
+        f"transfers exceed the {ph('ch_limit', 3.0, '.0f')}% budget.\n"
     )
 
     return "\n".join(lines)

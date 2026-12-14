@@ -54,7 +54,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from evaluation import build_model  # noqa: E402
+from evaluation import balanced_cell_weights, build_model  # noqa: E402
 from features import (  # noqa: E402
     WINDOW_FEATURES,
     WINDOW_MODEL_FEATURES,
@@ -201,9 +201,13 @@ def main():
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
     # ---- The deployable model: every audited cell --------------------
-    model = build_model("XGBoost")
+    model = build_model("WindowHybrid")
 
-    model.fit(data[features], data[TARGET])
+    model.fit(
+        data[features],
+        data[TARGET],
+        sample_weight=balanced_cell_weights(data["cell_id"]),
+    )
 
     trained_on = sorted(data["cell_id"].unique().tolist())
 
@@ -252,8 +256,12 @@ def main():
     # ---- The held-out model: B0005 removed ---------------------------
     train = _heldout_train(df)
 
-    xgb = build_model("XGBoost")
-    xgb.fit(data.loc[train.index, features], data.loc[train.index, TARGET])
+    xgb = build_model("WindowHybrid")
+    xgb.fit(
+        data.loc[train.index, features],
+        data.loc[train.index, TARGET],
+        sample_weight=balanced_cell_weights(train["cell_id"]),
+    )
 
     trained_on_heldout = sorted(train["cell_id"].unique().tolist())
 

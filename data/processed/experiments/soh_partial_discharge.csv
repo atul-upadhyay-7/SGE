@@ -9,23 +9,23 @@ B0031,partial_window_formula,vw_capacity_ah / cell reference vw_capacity_ah,1.05
 B0032,partial_window_formula,vw_capacity_ah / cell reference vw_capacity_ah,4.3992487974,-1.3277817469,40,soh,
 B0053,partial_window_formula,vw_capacity_ah / cell reference vw_capacity_ah,10.1483838713,-11.5430721974,55,soh,
 MEAN,partial_window_formula,vw_capacity_ah / cell reference vw_capacity_ah,6.8885958879,-1.6024560168,851,soh,
-B0005,partial_window_model,,3.4544486434,0.844254754,168,,ElasticNet
-B0005,partial_window_model,,1.6517606688,0.9632300079,168,,XGBoost
-B0006,partial_window_model,,8.4302726852,0.4031398714,168,,ElasticNet
-B0006,partial_window_model,,8.9388437215,0.1554424196,168,,XGBoost
-B0007,partial_window_model,,3.3224490176,0.8002044174,168,,ElasticNet
-B0007,partial_window_model,,2.0427104891,0.9345707983,168,,XGBoost
-B0018,partial_window_model,,1.5211069522,0.9358774749,132,,ElasticNet
-B0018,partial_window_model,,2.3719722647,0.8824091248,132,,XGBoost
-B0029,partial_window_model,,6.8781464887,-3.2903250487,40,,ElasticNet
-B0029,partial_window_model,,1.9304515719,0.5495214972,40,,XGBoost
-B0030,partial_window_model,,4.3060422888,-1.1080663036,40,,ElasticNet
-B0030,partial_window_model,,3.521737481,-0.4302979596,40,,XGBoost
-B0031,partial_window_model,,8.2416536426,-10.7861465386,40,,ElasticNet
-B0031,partial_window_model,,2.1242458608,-0.0843115583,40,,XGBoost
-B0032,partial_window_model,,5.8318877942,-2.3058721878,40,,ElasticNet
-B0032,partial_window_model,,3.078175995,0.0248976624,40,,XGBoost
-B0053,partial_window_model,,7.4728767154,-4.7615659518,55,,ElasticNet
-B0053,partial_window_model,,6.6850497798,-3.304122572,55,,XGBoost
-MEAN,partial_window_model,,5.4954315809,-2.1409443903,851,,ElasticNet
-MEAN,partial_window_model,,3.5938830925,-0.03429562,851,,XGBoost
+B0005,partial_window_model,,2.2134427753,0.9253742673,168,,ElasticNet
+B0005,partial_window_model,,1.6355968856,0.9676735207,168,,XGBoost
+B0006,partial_window_model,,7.3353333308,0.5477145289,168,,ElasticNet
+B0006,partial_window_model,,8.5912481699,0.2528394402,168,,XGBoost
+B0007,partial_window_model,,2.5105715631,0.8900392974,168,,ElasticNet
+B0007,partial_window_model,,2.1172928789,0.9190633521,168,,XGBoost
+B0018,partial_window_model,,2.6019197287,0.8783304916,132,,ElasticNet
+B0018,partial_window_model,,2.1460164426,0.8950463078,132,,XGBoost
+B0029,partial_window_model,,2.9464056452,-0.240096981,40,,ElasticNet
+B0029,partial_window_model,,2.2043907149,0.252941056,40,,XGBoost
+B0030,partial_window_model,,1.9422715988,0.1719530743,40,,ElasticNet
+B0030,partial_window_model,,2.810943793,-0.0220155821,40,,XGBoost
+B0031,partial_window_model,,5.2526969696,-4.6155530751,40,,ElasticNet
+B0031,partial_window_model,,5.0400114164,-4.0901073047,40,,XGBoost
+B0032,partial_window_model,,7.265613124,-3.6321482082,40,,ElasticNet
+B0032,partial_window_model,,3.2726671659,-0.1693896446,40,,XGBoost
+B0053,partial_window_model,,11.0262776617,-10.0187804248,55,,ElasticNet
+B0053,partial_window_model,,7.7214752836,-4.4982929515,55,,XGBoost
+MEAN,partial_window_model,,4.7882813775,-1.6770185588,851,,ElasticNet
+MEAN,partial_window_model,,3.9488491946,-0.6102490896,851,,XGBoost

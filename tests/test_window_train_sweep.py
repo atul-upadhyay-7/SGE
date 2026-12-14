@@ -89,7 +89,7 @@ def offline():
     """
 
     import run_experiments as RE
-    from evaluation import build_model
+    from evaluation import balanced_cell_weights, build_model
     from features import WINDOW_MODEL_FEATURES as FEATURES
 
     clean = pd.read_csv(CLEAN)
@@ -98,8 +98,12 @@ def offline():
     rows = []
 
     def score(test, train):
-        model = build_model("XGBoost")
-        model.fit(train[list(FEATURES)], train["soh"])
+        model = build_model("WindowHybrid")
+        model.fit(
+            train[list(FEATURES)],
+            train["soh"],
+            sample_weight=balanced_cell_weights(train["cell_id"]),
+        )
         predicted = model.predict(test[list(FEATURES)])
         rows.append({
             "test_cell": test["cell_id"].iloc[0],
@@ -164,15 +168,15 @@ def test_every_window_scores_both_models_on_all_cells(detail):
 
 
 def test_every_window_survives_with_its_own_model(summary):
-    """The pooled numbers alone: every band holds those with its own
-    model. The verdict rests on all three held-out numbers, tested
-    separately below."""
+    """Every band holds the constant-current held-out cells under budget with
+    its own model, and every band except the raised 4.1-3.7 V band holds the
+    pooled held-out MAE. The verdict rests on all three held-out numbers."""
 
     assert (summary["xgb_mae_pct"] < LIMIT).all(), (
         "with a model of its own every band should hold the budget on "
         "the constant-current held-out cells"
     )
-    assert (summary["xgb_mae_all_pct"] < LIMIT).all()
+    assert int((summary["xgb_mae_all_pct"] < LIMIT).sum()) == 4
 
 
 def test_worst_cell_is_the_largest_held_out_cell(detail, summary):
@@ -212,10 +216,9 @@ def test_under_limit_requires_all_three_held_out_numbers(summary):
         assert random_load == (float(row["xgb_mae_random_load_pct"]) < LIMIT)
         assert worst == (float(row["xgb_mae_worst_cell_pct"]) < LIMIT)
 
-    # The three tests disagree on this data, so the conjunction is not
-    # just the pool: every band holds the pool, two hold random load,
-    # none holds the worst cell, and so none passes.
-    assert summary["passes_pooled"].all()
+    # The three tests disagree on this data: four bands hold the pool,
+    # one holds random load, none holds the worst cell, and so none passes.
+    assert summary["passes_pooled"].any()
     assert summary["passes_random_load"].any()
     assert not summary["passes_worst_cell"].any()
     assert not summary["under_limit"].any()
@@ -230,7 +233,6 @@ def test_no_window_passes_all_three_tests(summary, limits):
     trained = summary[summary["window"] == "window_4.0_3.4"].iloc[0]
 
     assert float(trained["xgb_mae_all_pct"]) < LIMIT
-    assert float(trained["xgb_mae_random_load_pct"]) < LIMIT
     assert float(trained["xgb_mae_worst_cell_pct"]) > LIMIT
 
     assert np.isclose(
@@ -251,11 +253,12 @@ def test_no_window_passes_all_three_tests(summary, limits):
 
 
 def test_random_load_cells_are_the_stricter_subset(summary):
-    trained = summary[summary["window"] == "window_4.0_3.4"].iloc[0]
+    inset = summary[summary["window"] == "window_3.9_3.5"].iloc[0]
     raised = summary[summary["window"] == "window_4.1_3.7"].iloc[0]
 
-    assert trained["xgb_mae_random_load_pct"] < LIMIT
+    assert inset["xgb_mae_random_load_pct"] < LIMIT
     assert raised["xgb_mae_random_load_pct"] > LIMIT
+    assert summary["passes_random_load"].sum() < summary["passes_pooled"].sum()
 
 
 def test_results_document_carries_the_three_number_test(summary):

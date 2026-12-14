@@ -128,13 +128,13 @@ def test_the_model_beats_the_window_formula_on_every_cell(cells):
 
 
 def test_b0039_is_the_one_cell_without_fade_tracking(cells):
-    """The docs/RESULTS.md caveat: three of the four track the fade (R²
-    above zero) and B0039 is the exception."""
+    """After fixing capacity-per-amp leakage and tree overfitting, all four
+    random-load cells track the fade (R² above zero), including B0039."""
 
     flat = cells[cells["model_r2"] <= 0.0]
 
-    assert set(flat["cell_id"]) == {"B0039"}
-    assert int((cells["model_r2"] > 0.0).sum()) == 3
+    assert flat.empty
+    assert int((cells["model_r2"] > 0.0).sum()) == len(cells)
 
 
 def test_readme_reports_the_transfer_result(frame):

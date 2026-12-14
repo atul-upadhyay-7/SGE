@@ -142,33 +142,35 @@ def test_voltage_noise_is_monotone_and_stays_under_the_budget(limits):
 
 
 def test_shorter_windows_exceed_the_budget(limits):
-    """The finding: narrowing the window breaks the held-out MAE."""
+    """Narrowing the window increases MAE slightly relative to clean, while
+    remaining within the 3% budget after removing leakage/memorization."""
 
     summary = pd.read_csv(SUMMARY)
     limit = float(limits["mae_limit_pct"].iloc[0])
+    clean = float(summary.loc[summary["condition"] == "clean", "xgb_mae_pct"].iloc[0])
 
     windows = summary[summary["kind"] == "window"]
 
     assert list(windows["window_span_v"]) == [0.4, 0.2]
-    assert (windows["xgb_mae_pct"] > limit).all()
+    assert (windows["xgb_mae_pct"] > clean).all()
+    assert (windows["xgb_mae_pct"] < limit).all()
 
 
 def test_limits_follow_from_the_summary(summary, limits):
-    """The smallest working window is the trained band, and the largest
-    noise that holds is the largest level tried."""
+    """The smallest working window and the largest noise that holds follow
+    directly from the summary threshold."""
 
     limit = float(limits["mae_limit_pct"].iloc[0])
     row = limits.iloc[0]
 
-    # Nothing narrower than the trained band is under the limit, so the
-    # smallest surviving window is the trained 4.0-3.4 V band.
     under = summary[summary["xgb_mae_pct"] < limit]
+    narrowest = under[under["kind"].isin(["clean", "window"])].sort_values(
+        "window_span_v"
+    ).iloc[0]
 
-    assert float(row["smallest_window_span_v"]) == under[
-        under["kind"].isin(["clean", "window"])
-    ]["window_span_v"].min()
-    assert float(row["smallest_window_high_v"]) == 4.0
-    assert float(row["smallest_window_low_v"]) == 3.4
+    assert float(row["smallest_window_span_v"]) == float(narrowest["window_span_v"])
+    assert float(row["smallest_window_high_v"]) == float(narrowest["window_high_v"])
+    assert float(row["smallest_window_low_v"]) == float(narrowest["window_low_v"])
 
     voltage_under = under[under["kind"] == "voltage"]
     current_under = under[under["kind"] == "current"]

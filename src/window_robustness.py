@@ -38,7 +38,7 @@ sys.path.insert(0, str(HERE))
 
 ROOT = HERE.parent
 
-from evaluation import build_model  # noqa: E402
+from evaluation import balanced_cell_weights, build_model  # noqa: E402
 from features import (  # noqa: E402
     WINDOW_MODEL_FEATURES,
     WINDOW_VOLTAGE_HIGH,
@@ -266,8 +266,16 @@ def _scenario_rows(traces, clean, protocol_fold, cell, condition, seed):
 
     for model_name in ("ElasticNet", "XGBoost"):
 
-        model = build_model(model_name)
-        model.fit(fold[WINDOW_MODEL_FEATURES], fold[TARGET])
+        if model_name == "XGBoost":
+            model = build_model("WindowHybrid")
+            model.fit(
+                fold[WINDOW_MODEL_FEATURES],
+                fold[TARGET],
+                sample_weight=balanced_cell_weights(fold["cell_id"]),
+            )
+        else:
+            model = build_model(model_name)
+            model.fit(fold[WINDOW_MODEL_FEATURES], fold[TARGET])
         predicted = model.predict(scored[WINDOW_MODEL_FEATURES])
 
         rows.append({

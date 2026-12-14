@@ -50,7 +50,7 @@ sys.path.insert(0, str(HERE))
 
 ROOT = HERE.parent
 
-from evaluation import build_model  # noqa: E402
+from evaluation import balanced_cell_weights, build_model  # noqa: E402
 from features import (  # noqa: E402
     WINDOW_MODEL_FEATURES,
     WINDOW_REFERENCE_WINDOW,
@@ -224,20 +224,43 @@ def charge_window_features(
     i_mid = (np.abs(i_win[:-1]) + np.abs(i_win[1:])) / 2
     window_capacity = float(np.sum(i_mid * dt) / 3600.0)
 
-    dv = np.diff(v_win)
     dq = i_mid * dt / 3600.0
+    q_cum = np.concatenate(([0.0], np.cumsum(dq)))
+    v_span = float(v_win.max() - v_win.min())
 
-    nonzero = np.abs(dv) > 1e-6
-
-    if nonzero.sum() < 3:
-        peak_v = np.nan
-        peak_height = np.nan
-    else:
-        dqdv = np.abs(dq[nonzero] / dv[nonzero])
-        v_mid = ((v_win[:-1] + v_win[1:]) / 2)[nonzero]
-        peak_idx = np.argmax(dqdv)
+    if len(v_win) >= 12 and v_span >= 0.05:
+        order = np.argsort(v_win)
+        v_sorted = v_win[order]
+        q_sorted = q_cum[order]
+        n_bins = min(25, max(5, len(v_win) // 3))
+        v_grid = np.linspace(v_sorted[0], v_sorted[-1], n_bins)
+        q_grid = np.interp(v_grid, v_sorted, q_sorted)
+        if len(q_grid) >= 5:
+            q_smooth = q_grid.copy()
+            q_smooth[1:-1] = (
+                0.25 * q_grid[:-2] + 0.5 * q_grid[1:-1] + 0.25 * q_grid[2:]
+            )
+        else:
+            q_smooth = q_grid
+        dv_grid = np.diff(v_grid)
+        dqdv = np.abs(np.diff(q_smooth) / dv_grid)
+        v_mid = (v_grid[:-1] + v_grid[1:]) / 2.0
+        peak_idx = int(np.argmax(dqdv))
         peak_v = float(v_mid[peak_idx])
         peak_height = float(dqdv[peak_idx])
+    else:
+        dv = np.diff(v_win)
+        nonzero = np.abs(dv) > 1e-6
+
+        if nonzero.sum() < 3:
+            peak_v = np.nan
+            peak_height = np.nan
+        else:
+            dqdv = np.abs(dq[nonzero] / dv[nonzero])
+            v_mid = ((v_win[:-1] + v_win[1:]) / 2)[nonzero]
+            peak_idx = np.argmax(dqdv)
+            peak_v = float(v_mid[peak_idx])
+            peak_height = float(dqdv[peak_idx])
 
     return {
         "vw_time_s": float(window_time),
@@ -426,8 +449,16 @@ def _score(rows, protocol, test, train):
 
     for model_name in ("ElasticNet", "XGBoost"):
 
-        model = build_model(model_name)
-        model.fit(train[list(WINDOW_MODEL_FEATURES)], train["soh"])
+        if model_name == "XGBoost":
+            model = build_model("WindowHybrid")
+            model.fit(
+                train[list(WINDOW_MODEL_FEATURES)],
+                train["soh"],
+                sample_weight=balanced_cell_weights(train["cell_id"]),
+            )
+        else:
+            model = build_model(model_name)
+            model.fit(train[list(WINDOW_MODEL_FEATURES)], train["soh"])
         predicted = model.predict(test[list(WINDOW_MODEL_FEATURES)])
 
         rows.append({

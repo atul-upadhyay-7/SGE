@@ -1,12 +1,12 @@
 task,method,protocol,metric,value,unit,source_file
-SOH,cross-condition,leave-one-group-out,in-condition ElasticNet MAE,1.8068727770909172,%,data/processed/soh_baselines.csv
-SOH,cross-condition,leave-one-group-out,worst raw window ElasticNet MAE,42.6635914883,%,data/processed/experiments/logo_results.csv
-SOH,cross-condition,held-out G1,raw window ElasticNet MAE,42.6635914883,%,data/processed/experiments/logo_results.csv
-SOH,cross-condition,held-out G1,raw window XGBoost MAE,14.9631849129,%,data/processed/experiments/logo_results.csv
-SOH,cross-condition,held-out G3,raw window ElasticNet MAE,16.2942926342,%,data/processed/experiments/logo_results.csv
-SOH,cross-condition,held-out G3,raw window XGBoost MAE,18.7507065832,%,data/processed/experiments/logo_results.csv
-SOH,cross-condition,held-out G9,raw window ElasticNet MAE,7.4728767154,%,data/processed/experiments/logo_results.csv
-SOH,cross-condition,held-out G9,raw window XGBoost MAE,6.6850497798,%,data/processed/experiments/logo_results.csv
+SOH,cross-condition,leave-one-group-out,in-condition ElasticNet MAE,1.6668584431499998,%,data/processed/soh_baselines.csv
+SOH,cross-condition,leave-one-group-out,worst raw window ElasticNet MAE,42.3424582939,%,data/processed/experiments/logo_results.csv
+SOH,cross-condition,held-out G1,raw window ElasticNet MAE,42.3424582939,%,data/processed/experiments/logo_results.csv
+SOH,cross-condition,held-out G1,raw window XGBoost MAE,13.7085785761,%,data/processed/experiments/logo_results.csv
+SOH,cross-condition,held-out G3,raw window ElasticNet MAE,11.8046410174,%,data/processed/experiments/logo_results.csv
+SOH,cross-condition,held-out G3,raw window XGBoost MAE,13.6036921653,%,data/processed/experiments/logo_results.csv
+SOH,cross-condition,held-out G9,raw window ElasticNet MAE,11.0262776617,%,data/processed/experiments/logo_results.csv
+SOH,cross-condition,held-out G9,raw window XGBoost MAE,7.7214752836,%,data/processed/experiments/logo_results.csv
 SOH,cross-condition,G1 nominal condition,ambient temperature,24.0,°C,data/processed/nasa_ml_dataset_clean.csv
 SOH,cross-condition,G1 nominal condition,discharge current,2.0,A,data/processed/nasa_ml_dataset_clean.csv
 SOH,cross-condition,G3 nominal condition,ambient temperature,43.0,°C,data/processed/nasa_ml_dataset_clean.csv
@@ -14,188 +14,188 @@ SOH,cross-condition,G3 nominal condition,discharge current,4.0,A,data/processed/
 SOH,cross-condition,G9 nominal condition,ambient temperature,4.0,°C,data/processed/nasa_ml_dataset_clean.csv
 SOH,cross-condition,G9 nominal condition,discharge current,2.0,A,data/processed/nasa_ml_dataset_clean.csv
 SOH,cross-condition,held-out G1,window formula MAE,10.9190694622,%,data/processed/experiments/cross_condition.csv
-SOH,cross-condition,held-out G1,cell-relative ElasticNet MAE,4.5769293283,%,data/processed/experiments/cross_condition.csv
-SOH,cross-condition,held-out G1,cell-relative XGBoost MAE,9.3770816475,%,data/processed/experiments/cross_condition.csv
+SOH,cross-condition,held-out G1,cell-relative ElasticNet MAE,5.6950477997,%,data/processed/experiments/cross_condition.csv
+SOH,cross-condition,held-out G1,cell-relative XGBoost MAE,3.5308374574,%,data/processed/experiments/cross_condition.csv
 SOH,cross-condition,held-out G3,window formula MAE,2.1290009115,%,data/processed/experiments/cross_condition.csv
-SOH,cross-condition,held-out G3,cell-relative ElasticNet MAE,1.596203994,%,data/processed/experiments/cross_condition.csv
-SOH,cross-condition,held-out G3,cell-relative XGBoost MAE,1.0653331251,%,data/processed/experiments/cross_condition.csv
+SOH,cross-condition,held-out G3,cell-relative ElasticNet MAE,1.3659802927,%,data/processed/experiments/cross_condition.csv
+SOH,cross-condition,held-out G3,cell-relative XGBoost MAE,1.2703213293,%,data/processed/experiments/cross_condition.csv
 SOH,cross-condition,held-out G9,window formula MAE,10.1483838713,%,data/processed/experiments/cross_condition.csv
-SOH,cross-condition,held-out G9,cell-relative ElasticNet MAE,3.4237845854,%,data/processed/experiments/cross_condition.csv
-SOH,cross-condition,held-out G9,cell-relative XGBoost MAE,2.9871276212,%,data/processed/experiments/cross_condition.csv
+SOH,cross-condition,held-out G9,cell-relative ElasticNet MAE,3.7900337558,%,data/processed/experiments/cross_condition.csv
+SOH,cross-condition,held-out G9,cell-relative XGBoost MAE,4.3211986633,%,data/processed/experiments/cross_condition.csv
 SOH,partial-discharge transfer,held-out B0005,window formula MAE,8.9086171207,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0005,ElasticNet MAE,1.3375185503,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0005,XGBoost MAE,1.0562372899,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0005,ElasticNet MAE,1.1017415784,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0005,XGBoost MAE,0.9330465987,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0006,window formula MAE,18.8171254151,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0006,ElasticNet MAE,2.5092517348,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0006,XGBoost MAE,3.3141604965,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0006,ElasticNet MAE,2.3802290969,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0006,XGBoost MAE,2.7977651828,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0007,window formula MAE,6.2902412245,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0007,ElasticNet MAE,1.1669591516,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0007,XGBoost MAE,0.875956311,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0007,ElasticNet MAE,1.181217139,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0007,XGBoost MAE,1.4956518016,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0018,window formula MAE,9.3169917137,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0018,ElasticNet MAE,1.701195299,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0018,XGBoost MAE,0.885635919,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0018,ElasticNet MAE,2.4042221123,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0018,XGBoost MAE,1.499236246,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,mean (leave-one-cell-out: G1),window formula MAE,10.8332438685,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,mean (leave-one-cell-out: G1),ElasticNet MAE,1.678731183925,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,mean (leave-one-cell-out: G1),XGBoost MAE,1.5329975041000001,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,mean (leave-one-cell-out: G1),ElasticNet MAE,1.76685248165,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,mean (leave-one-cell-out: G1),XGBoost MAE,1.681424957275,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0029,window formula MAE,1.9443874809,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0029,ElasticNet MAE,0.7427763082,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0029,XGBoost MAE,0.6871550949,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0029,ElasticNet MAE,0.6656729169,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0029,XGBoost MAE,0.6121466597,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0030,window formula MAE,1.1136894253,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0030,ElasticNet MAE,1.431101829,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0030,XGBoost MAE,1.2878904358,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0030,ElasticNet MAE,1.5104402192,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0030,XGBoost MAE,1.3045105682,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0031,window formula MAE,1.0586779423,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0031,ElasticNet MAE,0.8015185048,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0031,XGBoost MAE,0.6501590657,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0031,ElasticNet MAE,0.9649258094,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0031,XGBoost MAE,0.6956940522,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0032,window formula MAE,4.3992487974,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0032,ElasticNet MAE,4.1511352374,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0032,XGBoost MAE,1.6424626144,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0032,ElasticNet MAE,1.9132290846,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0032,XGBoost MAE,1.9799205335,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,mean (leave-one-cell-out: G3),window formula MAE,2.129000911475,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,mean (leave-one-cell-out: G3),ElasticNet MAE,1.78163296985,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,mean (leave-one-cell-out: G3),XGBoost MAE,1.0669168027,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,mean (leave-one-cell-out: G3),ElasticNet MAE,1.2635670075249998,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,mean (leave-one-cell-out: G3),XGBoost MAE,1.1480679534,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,held-out B0053,window formula MAE,10.1483838713,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0053,ElasticNet MAE,3.4237845854,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0053,XGBoost MAE,2.9871276212,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0053,ElasticNet MAE,3.7900337558,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0053,XGBoost MAE,4.3211986633,%,data/processed/experiments/soh_partial_transfer.csv
 SOH,partial-discharge transfer,"mean (train G1+G3, test B0053)",window formula MAE,10.1483838713,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,"mean (train G1+G3, test B0053)",ElasticNet MAE,3.4237845854,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,"mean (train G1+G3, test B0053)",XGBoost MAE,2.9871276212,%,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0053,XGBoost R2,-0.8610080826,,data/processed/experiments/soh_partial_transfer.csv
-SOH,partial-discharge transfer,held-out B0053,ElasticNet R2,-1.1745775103,,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,"mean (train G1+G3, test B0053)",ElasticNet MAE,3.7900337558,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,"mean (train G1+G3, test B0053)",XGBoost MAE,4.3211986633,%,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0053,XGBoost R2,-1.8005159828,,data/processed/experiments/soh_partial_transfer.csv
+SOH,partial-discharge transfer,held-out B0053,ElasticNet R2,-1.218384133,,data/processed/experiments/soh_partial_transfer.csv
 SOH,random-load transfer,held-out B0039,window formula MAE,7.7136782759,%,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,held-out B0039,window formula R2,-7.6654758602,,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0039,cell-relative XGBoost MAE,3.5369977945,%,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0039,cell-relative XGBoost R2,-0.0926177371,,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0039,cell-relative XGBoost MAE,2.0590594988,%,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0039,cell-relative XGBoost R2,0.5114255239,,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,held-out B0042,window formula MAE,9.8824703423,%,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,held-out B0042,window formula R2,-2.6648011305,,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0042,cell-relative XGBoost MAE,1.8226227632,%,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0042,cell-relative XGBoost R2,0.8931786524,,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0042,cell-relative XGBoost MAE,2.4216873129,%,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0042,cell-relative XGBoost R2,0.8121851442,,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,held-out B0043,window formula MAE,8.4961281534,%,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,held-out B0043,window formula R2,-1.8207636605,,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0043,cell-relative XGBoost MAE,1.7414812316,%,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0043,cell-relative XGBoost R2,0.8821040839,,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0043,cell-relative XGBoost MAE,1.5501008494,%,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0043,cell-relative XGBoost R2,0.9183350052,,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,held-out B0044,window formula MAE,6.1767200703,%,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,held-out B0044,window formula R2,-0.4460907416,,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0044,cell-relative XGBoost MAE,2.1254599552,%,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,held-out B0044,cell-relative XGBoost R2,0.7784765621,,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,mean,cell-relative XGBoost MAE,2.3066404361,%,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,mean,cell-relative XGBoost R2,0.6152853903,,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0044,cell-relative XGBoost MAE,2.0071747739,%,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,held-out B0044,cell-relative XGBoost R2,0.888896832,,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,mean,cell-relative XGBoost MAE,2.0095056088,%,data/processed/soh_random_load_transfer.csv
+SOH,random-load transfer,mean,cell-relative XGBoost R2,0.7827106263,,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,mean,window formula MAE,8.0672492105,%,data/processed/soh_random_load_transfer.csv
 SOH,random-load transfer,verdict,cells where the model beats the formula,4,cells,data/processed/soh_random_load_transfer.csv
-SOH,random-load transfer,verdict,cells where the model R2 is positive,3,cells,data/processed/soh_random_load_transfer.csv
-SOH,window robustness,clean,Held-out XGBoost MAE,1.5667334163,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,clean,ElasticNet MAE,1.8099104012,%,data/processed/soh_window_robustness_summary.csv
+SOH,random-load transfer,verdict,cells where the model R2 is positive,4,cells,data/processed/soh_random_load_transfer.csv
+SOH,window robustness,clean,Held-out XGBoost MAE,1.7594616501,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,clean,ElasticNet MAE,1.7760228541,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,clean,window formula MAE,9.2166033331,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,voltage_noise_5mv,Held-out XGBoost MAE,1.6510353773,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,voltage_noise_5mv,ElasticNet MAE,2.7596397961,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,voltage_noise_5mv,Held-out XGBoost MAE,1.9438838987,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,voltage_noise_5mv,ElasticNet MAE,2.3664664367,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,voltage_noise_5mv,window formula MAE,9.8584947705,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,voltage_noise_10mv,Held-out XGBoost MAE,1.9771896412,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,voltage_noise_10mv,ElasticNet MAE,2.7754749183,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,voltage_noise_10mv,Held-out XGBoost MAE,2.2532700788,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,voltage_noise_10mv,ElasticNet MAE,3.0122281437,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,voltage_noise_10mv,window formula MAE,10.2811408177,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,voltage_noise_20mv,Held-out XGBoost MAE,2.5258011129,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,voltage_noise_20mv,ElasticNet MAE,4.3400492733,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,voltage_noise_20mv,Held-out XGBoost MAE,2.7415769092,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,voltage_noise_20mv,ElasticNet MAE,3.4595943231,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,voltage_noise_20mv,window formula MAE,11.3376444783,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,current_noise_1pct,Held-out XGBoost MAE,1.5713512762,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,current_noise_1pct,ElasticNet MAE,1.8094927794,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,current_noise_1pct,Held-out XGBoost MAE,1.7637631931,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,current_noise_1pct,ElasticNet MAE,1.7840203719,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,current_noise_1pct,window formula MAE,9.2056145486,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,current_noise_2pct,Held-out XGBoost MAE,1.5742581294,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,current_noise_2pct,ElasticNet MAE,1.8096303436,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,current_noise_2pct,Held-out XGBoost MAE,1.7651218482,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,current_noise_2pct,ElasticNet MAE,1.7737703719,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,current_noise_2pct,window formula MAE,9.1597911123,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,current_noise_5pct,Held-out XGBoost MAE,1.5631498471,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,current_noise_5pct,ElasticNet MAE,1.8091099764,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,current_noise_5pct,Held-out XGBoost MAE,1.7943508602,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,current_noise_5pct,ElasticNet MAE,1.7685355794,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,current_noise_5pct,window formula MAE,9.2541400301,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,window_3.9_3.5,Held-out XGBoost MAE,4.9859139118,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,window_3.9_3.5,ElasticNet MAE,4.4278287549,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,window_3.9_3.5,Held-out XGBoost MAE,1.8021425216,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,window_3.9_3.5,ElasticNet MAE,1.7079480933,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,window_3.9_3.5,window formula MAE,10.9597003749,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,window_3.8_3.6,Held-out XGBoost MAE,6.472701164,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,window_3.8_3.6,ElasticNet MAE,8.7615572027,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,window_3.8_3.6,Held-out XGBoost MAE,2.2768955454,%,data/processed/soh_window_robustness_summary.csv
+SOH,window robustness,window_3.8_3.6,ElasticNet MAE,2.1155923583,%,data/processed/soh_window_robustness_summary.csv
 SOH,window robustness,window_3.8_3.6,window formula MAE,10.921265495,%,data/processed/soh_window_robustness_summary.csv
-SOH,window robustness,leave-one-cell-out: G1,XGBoost MAE (clean),1.569640612690566,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,leave-one-cell-out: G1,XGBoost MAE (window_3.9_3.5),6.0719171434547174,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,leave-one-cell-out: G1,XGBoost MAE (window_3.8_3.6),7.635715049901886,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,leave-one-cell-out: G3,XGBoost MAE (clean),1.0669168027000002,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,leave-one-cell-out: G3,XGBoost MAE (window_3.9_3.5),1.2014938046,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,leave-one-cell-out: G3,XGBoost MAE (window_3.8_3.6),2.8499169170750003,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,"train G1+G3, test B0053",XGBoost MAE (clean),2.9871276212,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,"train G1+G3, test B0053",XGBoost MAE (window_3.9_3.5),3.4369895807,%,data/processed/soh_window_robustness.csv
-SOH,window robustness,"train G1+G3, test B0053",XGBoost MAE (window_3.8_3.6),3.5630402194,%,data/processed/soh_window_robustness.csv
-SOH,window train sweep,window_4.0_3.4,pooled MAE,1.6961844911,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.0_3.4,random-load MAE,2.1751534679,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.0_3.4,worst single-cell MAE,3.6380890809,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.9_3.5,pooled MAE,1.7607264149,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.9_3.5,random-load MAE,2.8293494899,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.9_3.5,worst single-cell MAE,3.7991536135,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.8_3.6,pooled MAE,1.9374171262,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.8_3.6,random-load MAE,3.3320711862,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.8_3.6,worst single-cell MAE,5.49992967,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.1_3.7,pooled MAE,2.4629836273,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.1_3.7,random-load MAE,5.27413167,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.1_3.7,worst single-cell MAE,8.8266640627,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.7_3.4,pooled MAE,2.4337019444,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.7_3.4,random-load MAE,3.2292821707,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.7_3.4,worst single-cell MAE,6.8553340092,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.0_3.4,ElasticNet MAE,1.8099104017,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window robustness,leave-one-cell-out: G1,XGBoost MAE (clean),1.691737524935849,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,leave-one-cell-out: G1,XGBoost MAE (window_3.9_3.5),1.8058809083018872,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,leave-one-cell-out: G1,XGBoost MAE (window_3.8_3.6),1.978294830145283,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,leave-one-cell-out: G3,XGBoost MAE (clean),1.14806794975,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,leave-one-cell-out: G3,XGBoost MAE (window_3.9_3.5),1.0758538145749998,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,leave-one-cell-out: G3,XGBoost MAE (window_3.8_3.6),3.07528057235,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,"train G1+G3, test B0053",XGBoost MAE (clean),4.3211986618,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,"train G1+G3, test B0053",XGBoost MAE (window_3.9_3.5),3.8717530521,%,data/processed/soh_window_robustness.csv
+SOH,window robustness,"train G1+G3, test B0053",XGBoost MAE (window_3.8_3.6),3.4072310113,%,data/processed/soh_window_robustness.csv
+SOH,window train sweep,window_4.0_3.4,pooled MAE,2.2003770727,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.0_3.4,random-load MAE,3.8317641271,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.0_3.4,worst single-cell MAE,8.2546865018,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.9_3.5,pooled MAE,1.5610205395,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.9_3.5,random-load MAE,2.8092049285,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.9_3.5,worst single-cell MAE,8.2546865018,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.8_3.6,pooled MAE,1.8651259332,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.8_3.6,random-load MAE,3.26836209,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.8_3.6,worst single-cell MAE,4.6812405209,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.1_3.7,pooled MAE,3.3011423417,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.1_3.7,random-load MAE,7.4382768667,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.1_3.7,worst single-cell MAE,14.4700891078,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.7_3.4,pooled MAE,2.1199321448,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.7_3.4,random-load MAE,3.7788036506,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.7_3.4,worst single-cell MAE,8.2546865018,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.0_3.4,ElasticNet MAE,1.7760228558,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_4.0_3.4,random-load ElasticNet MAE,unstable,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_4.0_3.4,window formula MAE,9.2166033331,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.9_3.5,ElasticNet MAE,1.020793421,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.9_3.5,ElasticNet MAE,1.2799911251,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_3.9_3.5,random-load ElasticNet MAE,unstable,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_3.9_3.5,window formula MAE,10.9597003749,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.8_3.6,ElasticNet MAE,1.3393318657,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.8_3.6,random-load ElasticNet MAE,7.7801356592,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.8_3.6,ElasticNet MAE,1.3622149886,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.8_3.6,random-load ElasticNet MAE,3.1407011349,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_3.8_3.6,window formula MAE,10.921265495,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.1_3.7,ElasticNet MAE,1.5225821956,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_4.1_3.7,random-load ElasticNet MAE,11.1590973227,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.1_3.7,ElasticNet MAE,1.5087996788,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_4.1_3.7,random-load ElasticNet MAE,6.5332785938,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_4.1_3.7,window formula MAE,11.6615423753,%,data/processed/soh_window_train_sweep_summary.csv
-SOH,window train sweep,window_3.7_3.4,ElasticNet MAE,1.3695031867,%,data/processed/soh_window_train_sweep_summary.csv
+SOH,window train sweep,window_3.7_3.4,ElasticNet MAE,1.424578308,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_3.7_3.4,random-load ElasticNet MAE,unstable,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,window train sweep,window_3.7_3.4,window formula MAE,8.7390876065,%,data/processed/soh_window_train_sweep_summary.csv
 SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=1",window formula MAE,15.1573446147,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=1",ElasticNet MAE,1.4610524838,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=1",XGBoost MAE,1.8207054538,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=1",ElasticNet MAE,1.7770013176,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=1",XGBoost MAE,2.7390616321,%,data/processed/experiments/soh_partial_reference_window.csv
 SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=2",window formula MAE,9.1439329226,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=2",ElasticNet MAE,1.3135834584,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=2",XGBoost MAE,1.4705735288,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=2",ElasticNet MAE,1.5278114007,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=2",XGBoost MAE,1.6222245213,%,data/processed/experiments/soh_partial_reference_window.csv
 SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=3",window formula MAE,6.588440262,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=3",ElasticNet MAE,1.5962045772,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=3",XGBoost MAE,1.2598269239,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=3",ElasticNet MAE,1.5572207225,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=3",XGBoost MAE,1.4969676821,%,data/processed/experiments/soh_partial_reference_window.csv
 SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=5",window formula MAE,6.48112239,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=5",ElasticNet MAE,1.7301820769,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=5",XGBoost MAE,1.2999571534,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=5",ElasticNet MAE,1.5152097446,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Leave-one-cell-out (G1+G3), n=5",XGBoost MAE,1.4147464553,%,data/processed/experiments/soh_partial_reference_window.csv
 SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=1",window formula MAE,78.5678996496,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=1",ElasticNet MAE,22.0880172389,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=1",XGBoost MAE,4.0079729756,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=1",ElasticNet MAE,19.5500874744,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=1",XGBoost MAE,12.0327270339,%,data/processed/experiments/soh_partial_reference_window.csv
 SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=2",window formula MAE,20.9786919405,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=2",ElasticNet MAE,7.1645457179,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=2",XGBoost MAE,4.0505083536,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=2",ElasticNet MAE,6.04689816,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=2",XGBoost MAE,7.7467675012,%,data/processed/experiments/soh_partial_reference_window.csv
 SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=3",window formula MAE,9.4972310548,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=3",ElasticNet MAE,2.8285679475,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=3",XGBoost MAE,2.7404691842,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=3",ElasticNet MAE,3.5128367742,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=3",XGBoost MAE,4.1804681731,%,data/processed/experiments/soh_partial_reference_window.csv
 SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=5",window formula MAE,10.1483838713,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=5",ElasticNet MAE,3.4237845854,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=5",XGBoost MAE,2.9871276212,%,data/processed/experiments/soh_partial_reference_window.csv
-SOH,Coulomb formula,leave-one-cell-out (G1),mean MAE,0.7251200204998951,%,data/processed/soh_baselines.csv
-SOH,Coulomb formula,leave-one-cell-out (G1),mean R2,0.9925329383587246,,data/processed/soh_baselines.csv
-SOH,ElasticNet,leave-one-cell-out (G1),mean MAE,1.8068727770909172,%,data/processed/soh_baselines.csv
-SOH,ElasticNet,leave-one-cell-out (G1),mean R2,0.9478381420118622,,data/processed/soh_baselines.csv
-SOH,Ridge,leave-one-cell-out (G1),mean MAE,2.700035352838536,%,data/processed/soh_baselines.csv
-SOH,Ridge,leave-one-cell-out (G1),mean R2,0.9079954531791705,,data/processed/soh_baselines.csv
-SOH,RandomForest,leave-one-cell-out (G1),mean MAE,2.5215324488231197,%,data/processed/soh_baselines.csv
-SOH,RandomForest,leave-one-cell-out (G1),mean R2,0.8990741418717506,,data/processed/soh_baselines.csv
-SOH,XGBoost (fixed params),leave-one-cell-out (G1),mean MAE,2.743101279420129,%,data/processed/soh_results.csv
-SOH,XGBoost (fixed params),leave-one-cell-out (G1),mean R2,0.8938454270455589,,data/processed/soh_results.csv
-SOH,XGBoost (nested tuning),nested leave-one-cell-out (G1),mean MAE,1.8883290079,%,data/processed/soh_nested_results.csv
-SOH,XGBoost (nested tuning),nested leave-one-cell-out (G1),mean R2,0.948729720275,,data/processed/soh_nested_results.csv
-SOH,Constant global mean,leave-one-cell-out (G1),mean MAE,9.284328896398257,%,data/processed/soh_null_baselines.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0005,MAE,1.1041018162,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0005,RMSE,1.266364914,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0005,R2,0.9850115814,,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0006,MAE,3.4837547906,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0006,RMSE,3.8110384328,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0006,R2,0.9067656749,,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0007,MAE,1.100863024,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0007,RMSE,1.5292963883,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0007,R2,0.9678771447,,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0018,MAE,1.8645964008,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0018,RMSE,2.1340492406,%,data/processed/soh_nested_results.csv
-SOH,XGBoost+ElasticNet blend (nested),held-out B0018,R2,0.9352644801,,data/processed/soh_nested_results.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=5",ElasticNet MAE,3.7900337558,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,reference-window sensitivity,"Train G1+G3, test B0053, n=5",XGBoost MAE,4.3211986633,%,data/processed/experiments/soh_partial_reference_window.csv
+SOH,Coulomb formula,leave-one-cell-out (G1),mean MAE,0.7251200211,%,data/processed/soh_baselines.csv
+SOH,Coulomb formula,leave-one-cell-out (G1),mean R2,0.99253293835,,data/processed/soh_baselines.csv
+SOH,ElasticNet,leave-one-cell-out (G1),mean MAE,1.6668584431499998,%,data/processed/soh_baselines.csv
+SOH,ElasticNet,leave-one-cell-out (G1),mean R2,0.95406906465,,data/processed/soh_baselines.csv
+SOH,Ridge,leave-one-cell-out (G1),mean MAE,2.8180031447499996,%,data/processed/soh_baselines.csv
+SOH,Ridge,leave-one-cell-out (G1),mean R2,0.9040444012250001,,data/processed/soh_baselines.csv
+SOH,RandomForest,leave-one-cell-out (G1),mean MAE,2.518966042825,%,data/processed/soh_baselines.csv
+SOH,RandomForest,leave-one-cell-out (G1),mean R2,0.8992488616500001,,data/processed/soh_baselines.csv
+SOH,XGBoost (fixed params),leave-one-cell-out (G1),mean MAE,2.6879032084250003,%,data/processed/soh_results.csv
+SOH,XGBoost (fixed params),leave-one-cell-out (G1),mean R2,0.8917894159749999,,data/processed/soh_results.csv
+SOH,XGBoost (nested tuning),nested leave-one-cell-out (G1),mean MAE,1.885465012225,%,data/processed/soh_nested_results.csv
+SOH,XGBoost (nested tuning),nested leave-one-cell-out (G1),mean R2,0.949517334625,,data/processed/soh_nested_results.csv
+SOH,Constant global mean,leave-one-cell-out (G1),mean MAE,9.284328896424999,%,data/processed/soh_null_baselines.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0005,MAE,0.9498739082,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0005,RMSE,1.1149383753,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0005,R2,0.9883817745,,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0006,MAE,3.669208021,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0006,RMSE,3.9480449406,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0006,R2,0.8999416471,,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0007,MAE,0.9015809846,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0007,RMSE,1.1599528239,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0007,R2,0.9815195957,,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0018,MAE,2.0211971351,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0018,RMSE,2.2470654355,%,data/processed/soh_nested_results.csv
+SOH,XGBoost+ElasticNet blend (nested),held-out B0018,R2,0.9282263212,,data/processed/soh_nested_results.csv
 SOH,full-discharge formula,held-out B0005,MAE,0.1707900824,%,data/processed/experiments/soh_full_discharge.csv
 SOH,full-discharge formula,held-out B0006,MAE,0.5256173014,%,data/processed/experiments/soh_full_discharge.csv
 SOH,full-discharge formula,held-out B0007,MAE,0.2774504139,%,data/processed/experiments/soh_full_discharge.csv
@@ -206,61 +206,61 @@ SOH,partial-window formula,held-out B0006,MAE,18.8171254151,%,data/processed/exp
 SOH,partial-window formula,held-out B0007,MAE,6.2902412245,%,data/processed/experiments/soh_partial_discharge.csv
 SOH,partial-window formula,held-out B0018,MAE,9.3169917137,%,data/processed/experiments/soh_partial_discharge.csv
 SOH,partial-window formula,mean (G1),mean MAE,10.8332438685,%,data/processed/experiments/soh_partial_discharge.csv
-SOH,A_all,leave-one-cell-out (G1),ElasticNet MAE,1.8068727727,%,data/processed/experiments/ablation_features.csv
-SOH,A_all,leave-one-cell-out (G1),XGBoost MAE,2.7431012796,%,data/processed/experiments/ablation_features.csv
+SOH,A_all,leave-one-cell-out (G1),ElasticNet MAE,1.6668584432,%,data/processed/experiments/ablation_features.csv
+SOH,A_all,leave-one-cell-out (G1),XGBoost MAE,2.6879032084,%,data/processed/experiments/ablation_features.csv
 SOH,B_no_vw,leave-one-cell-out (G1),ElasticNet MAE,3.8533252028,%,data/processed/experiments/ablation_features.csv
-SOH,B_no_vw,leave-one-cell-out (G1),XGBoost MAE,3.0552525741,%,data/processed/experiments/ablation_features.csv
-SOH,C_vw_temp_current,leave-one-cell-out (G1),ElasticNet MAE,1.6751636639,%,data/processed/experiments/ablation_features.csv
-SOH,C_vw_temp_current,leave-one-cell-out (G1),XGBoost MAE,2.1923582598,%,data/processed/experiments/ablation_features.csv
-SOH,D_vw_only,leave-one-cell-out (G1),ElasticNet MAE,1.8631860371,%,data/processed/experiments/ablation_features.csv
-SOH,D_vw_only,leave-one-cell-out (G1),XGBoost MAE,2.574361209,%,data/processed/experiments/ablation_features.csv
-RUL,trajectory,held-out B0005,MAE,7.1145833333,discharges,data/processed/rul_trajectory_results.csv
+SOH,B_no_vw,leave-one-cell-out (G1),XGBoost MAE,2.8510556709,%,data/processed/experiments/ablation_features.csv
+SOH,C_vw_temp_current,leave-one-cell-out (G1),ElasticNet MAE,1.497006809,%,data/processed/experiments/ablation_features.csv
+SOH,C_vw_temp_current,leave-one-cell-out (G1),XGBoost MAE,2.3723205397,%,data/processed/experiments/ablation_features.csv
+SOH,D_vw_only,leave-one-cell-out (G1),ElasticNet MAE,1.870402425,%,data/processed/experiments/ablation_features.csv
+SOH,D_vw_only,leave-one-cell-out (G1),XGBoost MAE,2.5202807768,%,data/processed/experiments/ablation_features.csv
+RUL,trajectory,held-out B0005,MAE,7.0625,discharges,data/processed/rul_trajectory_results.csv
 RUL,fleet lifetime baseline,held-out B0005,MAE,24.7708333333,discharges,data/processed/rul_trajectory_results.csv
 RUL,EOL,held-out B0005,EOL discharge,107,discharges,data/processed/rul_trajectory_results.csv
-RUL,reference-spread coverage,held-out B0005,reference-spread coverage,93.75,percent,data/processed/rul_trajectory_results.csv
-RUL,reference-spread width,held-out B0005,mean reference-spread width,25.7916666667,discharges,data/processed/rul_trajectory_results.csv
-RUL,trajectory,held-out B0006,MAE,51.06,discharges,data/processed/rul_trajectory_results.csv
+RUL,reference-spread coverage,held-out B0005,reference-spread coverage,98.9583333333,percent,data/processed/rul_trajectory_results.csv
+RUL,reference-spread width,held-out B0005,mean reference-spread width,26.825,discharges,data/processed/rul_trajectory_results.csv
+RUL,trajectory,held-out B0006,MAE,48.84,discharges,data/processed/rul_trajectory_results.csv
 RUL,fleet lifetime baseline,held-out B0006,MAE,46.0,discharges,data/processed/rul_trajectory_results.csv
 RUL,EOL,held-out B0006,EOL discharge,61,discharges,data/processed/rul_trajectory_results.csv
 RUL,reference-spread coverage,held-out B0006,reference-spread coverage,0.0,percent,data/processed/rul_trajectory_results.csv
-RUL,reference-spread width,held-out B0006,mean reference-spread width,25.52,discharges,data/processed/rul_trajectory_results.csv
-RUL,trajectory,held-out B0007,MAE,17.4736842105,discharges,data/processed/rul_trajectory_results.csv
+RUL,reference-spread width,held-out B0006,mean reference-spread width,25.312,discharges,data/processed/rul_trajectory_results.csv
+RUL,trajectory,held-out B0007,MAE,17.1052631579,discharges,data/processed/rul_trajectory_results.csv
 RUL,fleet lifetime baseline,held-out B0007,MAE,37.5175438596,discharges,data/processed/rul_trajectory_results.csv
 RUL,EOL,held-out B0007,EOL discharge,125,discharges,data/processed/rul_trajectory_results.csv
-RUL,reference-spread coverage,held-out B0007,reference-spread coverage,17.5438596491,percent,data/processed/rul_trajectory_results.csv
-RUL,reference-spread width,held-out B0007,mean reference-spread width,14.6035087719,discharges,data/processed/rul_trajectory_results.csv
-RUL,trajectory,held-out B0018,MAE,6.4776119403,discharges,data/processed/rul_trajectory_results.csv
+RUL,reference-spread coverage,held-out B0007,reference-spread coverage,18.4210526316,percent,data/processed/rul_trajectory_results.csv
+RUL,reference-spread width,held-out B0007,mean reference-spread width,14.2175438596,discharges,data/processed/rul_trajectory_results.csv
+RUL,trajectory,held-out B0018,MAE,5.328358209,discharges,data/processed/rul_trajectory_results.csv
 RUL,fleet lifetime baseline,held-out B0018,MAE,29.0,discharges,data/processed/rul_trajectory_results.csv
 RUL,EOL,held-out B0018,EOL discharge,78,discharges,data/processed/rul_trajectory_results.csv
-RUL,reference-spread coverage,held-out B0018,reference-spread coverage,82.0895522388,percent,data/processed/rul_trajectory_results.csv
-RUL,reference-spread width,held-out B0018,mean reference-spread width,20.3223880597,discharges,data/processed/rul_trajectory_results.csv
-RUL,trajectory,mean (G1),mean MAE,20.531469871025,discharges,data/processed/rul_trajectory_results.csv
+RUL,reference-spread coverage,held-out B0018,reference-spread coverage,83.5820895522,percent,data/processed/rul_trajectory_results.csv
+RUL,reference-spread width,held-out B0018,mean reference-spread width,21.3253731343,discharges,data/processed/rul_trajectory_results.csv
+RUL,trajectory,mean (G1),mean MAE,19.584030341725,discharges,data/processed/rul_trajectory_results.csv
 RUL,fleet lifetime baseline,mean (G1),mean MAE,34.322094298225004,discharges,data/processed/rul_trajectory_results.csv
-RUL,reference-spread coverage,mean (G1),mean coverage,48.345852971975,percent,data/processed/rul_trajectory_results.csv
-RUL,reference-spread width,mean (G1),mean reference-spread width,21.559390874575,discharges,data/processed/rul_trajectory_results.csv
-RUL,trajectory,comparison B0005,MAE,7.1145833333,discharges,data/processed/rul_method_comparison.csv
+RUL,reference-spread coverage,mean (G1),mean coverage,50.240368879274996,percent,data/processed/rul_trajectory_results.csv
+RUL,reference-spread width,mean (G1),mean reference-spread width,21.919979248475002,discharges,data/processed/rul_trajectory_results.csv
+RUL,trajectory,comparison B0005,MAE,7.0625,discharges,data/processed/rul_method_comparison.csv
 RUL,early-fade extrapolation,comparison B0005,MAE,76.9078718407,discharges,data/processed/rul_method_comparison.csv
-RUL,method disagreement,comparison B0005,mean absolute disagreement,81.3557885073,discharges,data/processed/rul_method_disagreement.csv
+RUL,method disagreement,comparison B0005,mean absolute disagreement,80.3245385073,discharges,data/processed/rul_method_disagreement.csv
 RUL,fleet lifetime baseline,comparison B0005,MAE,24.7708333333,discharges,data/processed/rul_method_comparison.csv
-RUL,trajectory,comparison B0006,MAE,51.06,discharges,data/processed/rul_method_comparison.csv
+RUL,trajectory,comparison B0006,MAE,48.84,discharges,data/processed/rul_method_comparison.csv
 RUL,early-fade extrapolation,comparison B0006,MAE,8.0213240822,discharges,data/processed/rul_method_comparison.csv
-RUL,method disagreement,comparison B0006,mean absolute disagreement,59.0813240822,discharges,data/processed/rul_method_disagreement.csv
+RUL,method disagreement,comparison B0006,mean absolute disagreement,56.8613240822,discharges,data/processed/rul_method_disagreement.csv
 RUL,fleet lifetime baseline,comparison B0006,MAE,46.0,discharges,data/processed/rul_method_comparison.csv
-RUL,trajectory,comparison B0007,MAE,17.4736842105,discharges,data/processed/rul_method_comparison.csv
+RUL,trajectory,comparison B0007,MAE,17.1052631579,discharges,data/processed/rul_method_comparison.csv
 RUL,early-fade extrapolation,comparison B0007,MAE,90.8298079966,discharges,data/processed/rul_method_comparison.csv
-RUL,method disagreement,comparison B0007,mean absolute disagreement,107.110509751,discharges,data/processed/rul_method_disagreement.csv
+RUL,method disagreement,comparison B0007,mean absolute disagreement,106.8999834352,discharges,data/processed/rul_method_disagreement.csv
 RUL,fleet lifetime baseline,comparison B0007,MAE,37.5175438596,discharges,data/processed/rul_method_comparison.csv
-RUL,trajectory,comparison B0018,MAE,6.4776119403,discharges,data/processed/rul_method_comparison.csv
+RUL,trajectory,comparison B0018,MAE,5.328358209,discharges,data/processed/rul_method_comparison.csv
 RUL,early-fade extrapolation,comparison B0018,MAE,8.1961396247,discharges,data/processed/rul_method_comparison.csv
-RUL,method disagreement,comparison B0018,mean absolute disagreement,7.462453392,discharges,data/processed/rul_method_disagreement.csv
+RUL,method disagreement,comparison B0018,mean absolute disagreement,8.8053356456,discharges,data/processed/rul_method_disagreement.csv
 RUL,fleet lifetime baseline,comparison B0018,MAE,29.0,discharges,data/processed/rul_method_comparison.csv
 RUL,early-fade extrapolation,mean (G1),mean MAE,45.98878588605,discharges,data/processed/rul_method_comparison.csv
-RUL,method disagreement,mean (G1),mean absolute disagreement,63.752518933124996,discharges,data/processed/rul_method_disagreement.csv
+RUL,method disagreement,mean (G1),mean absolute disagreement,63.222795417575,discharges,data/processed/rul_method_disagreement.csv
 RUL,calibrated band,calibration B0005,coverage,100.0,percent,data/processed/rul_band_calibration.csv
 RUL,calibrated band,calibration B0006,coverage,0.0,percent,data/processed/rul_band_calibration.csv
-RUL,calibrated band,calibration B0007,coverage,28.0701754386,percent,data/processed/rul_band_calibration.csv
+RUL,calibrated band,calibration B0007,coverage,30.701754386,percent,data/processed/rul_band_calibration.csv
 RUL,calibrated band,calibration B0018,coverage,100.0,percent,data/processed/rul_band_calibration.csv
-RUL,calibrated band,mean (G1),mean coverage,57.01754385965,percent,data/processed/rul_band_calibration.csv
+RUL,calibrated band,mean (G1),mean coverage,57.6754385965,percent,data/processed/rul_band_calibration.csv
 RUL,random-load check,B0038-B0044,cells checked,7,cells,data/processed/random_load_rul_check.csv
 RUL,random-load check,B0038-B0044,retirement threshold,80,percent SOH,data/processed/random_load_rul_check.csv
 RUL,random-load check,B0038-B0044,cells reaching 80%,5,cells,data/processed/random_load_rul_check.csv
@@ -326,7 +326,7 @@ RUL,shipped range,leave-one-cell-out: G6,early-fade extrapolation MAE low,5.9127
 RUL,shipped range,leave-one-cell-out: G6,early-fade extrapolation MAE high,24.6318599238,discharges,data/processed/rul_cross_group_g6_loco.csv
 RUL,shipped range,"train G6, test G1",cells where trajectory beats the average,3,cells,data/processed/rul_cross_group_g6_to_g1.csv
 RUL,shipped range,"train G6, test G1",held-out cells,4,cells,data/processed/rul_cross_group_g6_to_g1.csv
-RUL,shipped range,held-out G1 cells,mean indicative-range width,91.19567250937851,discharges,data/processed/rul_prediction_bands.csv
+RUL,shipped range,held-out G1 cells,mean indicative-range width,91.00517658876716,discharges,data/processed/rul_prediction_bands.csv
 RUL,fade-rate window sweep,B0005,MAE at window 20,76.9078718407,discharges,data/processed/rul_extrapolation_window_sweep.csv
 RUL,fade-rate window sweep,B0005,MAE at window 30,301.0054981146,discharges,data/processed/rul_extrapolation_window_sweep.csv
 RUL,fade-rate window sweep,B0005,MAE at window 40,242.5522676436,discharges,data/processed/rul_extrapolation_window_sweep.csv
@@ -441,38 +441,38 @@ dataset,summary,B0053,discharges,55,rows,data/processed/cell_audit.csv
 dataset,summary,B0053,initial SOH,94.5652452928,%,data/processed/cell_audit.csv
 dataset,summary,B0053,final SOH,89.358409127,%,data/processed/cell_audit.csv
 dataset,summary,kept cells,discharges,851,rows,data/processed/cell_audit.csv
-SOH,charge window,leave-one-cell-out: G1,XGBoost charge-window MAE,3.2279725036,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G1,XGBoost discharge-window MAE,1.5696406127,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G1,XGBoost charge minus discharge MAE,1.6583318909,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G1,ElasticNet charge-window MAE,3.0907231598,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G1,ElasticNet discharge-window MAE,1.6774596324,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G1,ElasticNet charge minus discharge MAE,1.4132635274,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G3,XGBoost charge-window MAE,1.3450857418,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G3,XGBoost discharge-window MAE,1.0669168027,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G3,XGBoost charge minus discharge MAE,0.2781689391,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G3,ElasticNet charge-window MAE,1.4069490789,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G3,ElasticNet discharge-window MAE,1.7816329601,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,leave-one-cell-out: G3,ElasticNet charge minus discharge MAE,-0.3746838812,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test B0053",XGBoost charge-window MAE,12.7217671319,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test B0053",XGBoost discharge-window MAE,2.9871276212,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test B0053",XGBoost charge minus discharge MAE,9.7346395107,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test B0053",ElasticNet charge-window MAE,9.1661711128,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test B0053",ElasticNet discharge-window MAE,3.4237845826,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test B0053",ElasticNet charge minus discharge MAE,5.7423865302,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test random-load",XGBoost charge-window MAE,8.0359727179,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test random-load",XGBoost discharge-window MAE,2.1751534679,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test random-load",XGBoost charge minus discharge MAE,5.86081925,%,data/processed/soh_charge_window_comparison.csv
-SOH,charge window,"train G1+G3, test random-load",ElasticNet charge-window MAE,9.8098056202,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G1,XGBoost charge-window MAE,2.966304135,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G1,XGBoost discharge-window MAE,1.6917375281,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G1,XGBoost charge minus discharge MAE,1.2745666069,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G1,ElasticNet charge-window MAE,3.4022090649,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G1,ElasticNet discharge-window MAE,1.7307749578,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G1,ElasticNet charge minus discharge MAE,1.6714341071,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G3,XGBoost charge-window MAE,1.2704254679,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G3,XGBoost discharge-window MAE,1.1480679493,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G3,XGBoost charge minus discharge MAE,0.1223575186,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G3,ElasticNet charge-window MAE,1.2255391908,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G3,ElasticNet discharge-window MAE,1.2635670052,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,leave-one-cell-out: G3,ElasticNet charge minus discharge MAE,-0.0380278144,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test B0053",XGBoost charge-window MAE,5.036245065,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test B0053",XGBoost discharge-window MAE,4.3211986648,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test B0053",XGBoost charge minus discharge MAE,0.7150464002,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test B0053",ElasticNet charge-window MAE,5.1813170834,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test B0053",ElasticNet discharge-window MAE,3.7900337511,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test B0053",ElasticNet charge minus discharge MAE,1.3912833323,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test random-load",XGBoost charge-window MAE,8.8678849029,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test random-load",XGBoost discharge-window MAE,3.8317641271,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test random-load",XGBoost charge minus discharge MAE,5.0361207758,%,data/processed/soh_charge_window_comparison.csv
+SOH,charge window,"train G1+G3, test random-load",ElasticNet charge-window MAE,7.7682776536,%,data/processed/soh_charge_window_comparison.csv
 SOH,charge window,"train G1+G3, test random-load",ElasticNet discharge-window MAE,unstable,%,data/processed/soh_charge_window_comparison.csv
 SOH,charge window,"train G1+G3, test random-load",ElasticNet charge minus discharge MAE,unstable,%,data/processed/soh_charge_window_comparison.csv
 pack,cell_sag,synthetic injection,rule detection,75.0,%,data/processed/pack_detection_summary.csv
-pack,cell_sag,synthetic injection,iforest detection,25.0,%,data/processed/pack_detection_summary.csv
+pack,cell_sag,synthetic injection,iforest detection,20.833333330000002,%,data/processed/pack_detection_summary.csv
 pack,cell_sag,synthetic injection,injected,24,cases,data/processed/pack_detection_summary.csv
 pack,resistance_spike,synthetic injection,rule detection,100.0,%,data/processed/pack_detection_summary.csv
-pack,resistance_spike,synthetic injection,iforest detection,100.0,%,data/processed/pack_detection_summary.csv
+pack,resistance_spike,synthetic injection,iforest detection,95.83333333,%,data/processed/pack_detection_summary.csv
 pack,resistance_spike,synthetic injection,injected,24,cases,data/processed/pack_detection_summary.csv
 pack,thermal,synthetic injection,rule detection,100.0,%,data/processed/pack_detection_summary.csv
-pack,thermal,synthetic injection,iforest detection,70.83333333,%,data/processed/pack_detection_summary.csv
+pack,thermal,synthetic injection,iforest detection,50.0,%,data/processed/pack_detection_summary.csv
 pack,thermal,synthetic injection,injected,24,cases,data/processed/pack_detection_summary.csv
 pack,clean packs,no injected fault,discharges,564,discharges,data/processed/pack_false_alarms.csv
 pack,clean packs,no injected fault,false resistance spikes,0,alarms,data/processed/pack_false_alarms.csv
@@ -503,16 +503,16 @@ model card,window share,B0032,capacity inside window,36.093135053,%,data/process
 model card,window share,B0032,time inside window,35.3469228987,%,data/processed/soh_window_partial.csv
 model card,window share,B0053,capacity inside window,25.9832849053,%,data/processed/soh_window_partial.csv
 model card,window share,B0053,time inside window,20.3610718238,%,data/processed/soh_window_partial.csv
-model card,held-out SOH,B0005,cell-relative XGBoost MAE,1.0562372899,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0006,cell-relative XGBoost MAE,3.3141604965,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0007,cell-relative XGBoost MAE,0.875956311,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0018,cell-relative XGBoost MAE,0.885635919,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0029,cell-relative XGBoost MAE,0.6871550949,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0030,cell-relative XGBoost MAE,1.2878904358,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0031,cell-relative XGBoost MAE,0.6501590657,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0032,cell-relative XGBoost MAE,1.6424626144,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out SOH,B0053,cell-relative XGBoost MAE,2.9871276212,%,data/processed/experiments/soh_partial_transfer.csv
-model card,held-out RUL,B0005,trajectory MAE,7.1145833333,discharges,data/processed/rul_trajectory_results.csv
-model card,held-out RUL,B0006,trajectory MAE,51.06,discharges,data/processed/rul_trajectory_results.csv
-model card,held-out RUL,B0007,trajectory MAE,17.4736842105,discharges,data/processed/rul_trajectory_results.csv
-model card,held-out RUL,B0018,trajectory MAE,6.4776119403,discharges,data/processed/rul_trajectory_results.csv
+model card,held-out SOH,B0005,cell-relative XGBoost MAE,0.9330465987,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0006,cell-relative XGBoost MAE,2.7977651828,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0007,cell-relative XGBoost MAE,1.4956518016,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0018,cell-relative XGBoost MAE,1.499236246,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0029,cell-relative XGBoost MAE,0.6121466597,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0030,cell-relative XGBoost MAE,1.3045105682,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0031,cell-relative XGBoost MAE,0.6956940522,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0032,cell-relative XGBoost MAE,1.9799205335,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out SOH,B0053,cell-relative XGBoost MAE,4.3211986633,%,data/processed/experiments/soh_partial_transfer.csv
+model card,held-out RUL,B0005,trajectory MAE,7.0625,discharges,data/processed/rul_trajectory_results.csv
+model card,held-out RUL,B0006,trajectory MAE,48.84,discharges,data/processed/rul_trajectory_results.csv
+model card,held-out RUL,B0007,trajectory MAE,17.1052631579,discharges,data/processed/rul_trajectory_results.csv
+model card,held-out RUL,B0018,trajectory MAE,5.328358209,discharges,data/processed/rul_trajectory_results.csv

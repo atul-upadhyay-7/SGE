@@ -134,8 +134,7 @@ WINDOW_FEATURES = [
     "vw_dqdv_peak_height",
 ]
 
-# Unit for every raw window input, plus the one non-window input the
-# cell-relative normalisation needs. Carried so a caller can present
+# Unit for every raw window input. Carried so a caller can present
 # and validate measurements without guessing.
 WINDOW_UNITS = {
     "vw_time_s": "seconds",
@@ -143,26 +142,22 @@ WINDOW_UNITS = {
     "vw_voltage_mean": "volts",
     "vw_dqdv_peak_v": "volts",
     "vw_dqdv_peak_height": "ampere_hours_per_volt",
-    "current_mean": "amperes",
 }
 
 # The model input set: each raw window quantity made relative to the
-# cell's own opening-discharge baseline, or already scale-free
-# (capacity per amp). No full-discharge quantity (duration,
-# resistance, end voltage) enters, because a BMS that sees only the
-# window never measures it.
+# cell's own opening-discharge baseline. Scale-free ratios remove
+# absolute cell capacity and current differences so the model cannot
+# memorise pack/group identity. No full-discharge quantity enters.
 WINDOW_MODEL_FEATURES = [
     "vw_capacity_ratio",
-    "vw_capacity_per_amp",
-    "vw_time_ratio",
     "vw_voltage_ratio",
     "vw_dqdv_height_ratio",
 ]
 
-# Raw inputs the normalisation needs that are not themselves window
-# quantities: current_mean scales window capacity to amp-hours per
-# amp, removing the 2 A (G1/G9) versus 4 A (G3) rate difference.
-WINDOW_NORMALIZATION_INPUTS = ["current_mean"]
+# No external normalisation input is required beyond WINDOW_FEATURES
+# because every model input is normalized to the cell's own opening
+# baseline.
+WINDOW_NORMALIZATION_INPUTS = []
 
 # The discharge-rate band the partial-window model was trained across.
 # The kept constant-current cells run at 2 A (G1, G9) and 4 A (G3);
@@ -380,49 +375,48 @@ def window_model_row(
             f"got {len(early)}"
         )
 
-    def baseline(column):
+    def baseline(column, *, required=True):
 
         values = [
             discharge[column] for discharge in early
             if discharge.get(column) is not None
         ]
         values = np.asarray(values, dtype=float)
-        values = values[~np.isnan(values)]
+        values = values[np.isfinite(values) & (values > 0.0)]
 
-        head = values[:reference_window]
-        reference = float(np.median(head)) if head.size else np.nan
-
-        # A zero or missing baseline would divide by zero. Fall back
-        # to the median of every opening discharge, then to 1.0, so
-        # the ratio stays finite. This mirrors the offline
-        # fallback in cell_relative_features.
-        if reference == 0.0 or np.isnan(reference):
-
-            reference = (
-                float(np.median(values)) if values.size else np.nan
+        if required and len(values) < WINDOW_MIN_REFERENCE_DISCHARGES:
+            raise ValueError(
+                f"insufficient reference for {column}: need at least "
+                f"{WINDOW_MIN_REFERENCE_DISCHARGES} valid early discharges, "
+                f"got {len(values)}"
             )
 
-        if reference == 0.0 or np.isnan(reference):
+        head = values[:reference_window]
+        if not head.size:
+            return np.nan
 
-            reference = 1.0
+        reference = float(np.median(head))
+        if reference == 0.0 or not np.isfinite(reference):
+            return np.nan
 
         return reference
 
     capacity = float(row["vw_capacity_ah"])
-    current = float(row["current_mean"])
+    voltage_mean = float(row["vw_voltage_mean"])
+    dqdv_height = row.get("vw_dqdv_peak_height")
+    dqdv_height = float(dqdv_height) if dqdv_height is not None else np.nan
+
+    cap_ref = baseline("vw_capacity_ah", required=True)
+    volt_ref = baseline("vw_voltage_mean", required=True)
+    dqdv_ref = baseline("vw_dqdv_peak_height", required=False)
 
     return {
-        "vw_capacity_ratio": capacity / baseline("vw_capacity_ah"),
-        "vw_capacity_per_amp": capacity / abs(current),
-        "vw_time_ratio": (
-            float(row["vw_time_s"]) / baseline("vw_time_s")
-        ),
-        "vw_voltage_ratio": (
-            float(row["vw_voltage_mean"]) / baseline("vw_voltage_mean")
-        ),
+        "vw_capacity_ratio": capacity / cap_ref,
+        "vw_voltage_ratio": voltage_mean / volt_ref,
         "vw_dqdv_height_ratio": (
-            float(row["vw_dqdv_peak_height"])
-            / baseline("vw_dqdv_peak_height")
+            dqdv_height / dqdv_ref
+            if np.isfinite(dqdv_height) and np.isfinite(dqdv_ref) and dqdv_ref > 0.0
+            else np.nan
         ),
     }
 

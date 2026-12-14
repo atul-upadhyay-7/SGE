@@ -44,15 +44,12 @@ The raw quantities measured inside the trained window, from `src/features.py` (`
 | `vw_voltage_mean` | volts | mean cell voltage inside the window |
 | `vw_dqdv_peak_v` | volts | voltage of the dQ/dV peak inside the window |
 | `vw_dqdv_peak_height` | ampere_hours_per_volt | height of the dQ/dV peak |
-| `current_mean` | amperes | mean current over the discharge; the one non-window input the cell-relative normalisation needs |
 
 ## Model inputs
 
 The estimator takes the raw window made relative to the cell's own opening median of the first 5 discharges, so the model reads a level, not an absolute capacity:
 
 - `vw_capacity_ratio`
-- `vw_capacity_per_amp`
-- `vw_time_ratio`
 - `vw_voltage_ratio`
 - `vw_dqdv_height_ratio`
 
@@ -66,24 +63,24 @@ The partial-window SOH model is scored by leave-one-cell-out inside G1 and G3, t
 
 | Held-out cell | Protocol | Cell-relative XGBoost MAE (%) |
 |---|---|---|
-| B0005 | leave-one-cell-out: G1 | 1.06 |
-| B0006 | leave-one-cell-out: G1 | 3.31 |
-| B0007 | leave-one-cell-out: G1 | 0.88 |
-| B0018 | leave-one-cell-out: G1 | 0.89 |
-| B0029 | leave-one-cell-out: G3 | 0.69 |
-| B0030 | leave-one-cell-out: G3 | 1.29 |
-| B0031 | leave-one-cell-out: G3 | 0.65 |
-| B0032 | leave-one-cell-out: G3 | 1.64 |
-| B0053 | train G1+G3, test B0053 | 2.99 |
+| B0005 | leave-one-cell-out: G1 | 0.93 |
+| B0006 | leave-one-cell-out: G1 | 2.80 |
+| B0007 | leave-one-cell-out: G1 | 1.50 |
+| B0018 | leave-one-cell-out: G1 | 1.50 |
+| B0029 | leave-one-cell-out: G3 | 0.61 |
+| B0030 | leave-one-cell-out: G3 | 1.30 |
+| B0031 | leave-one-cell-out: G3 | 0.70 |
+| B0032 | leave-one-cell-out: G3 | 1.98 |
+| B0053 | train G1+G3, test B0053 | 4.32 |
 
 Indicative RUL, from the reference-trajectory matcher scored leave-one-cell-out over the four G1 cells. **MAE is in sequential discharges.**
 
 | Held-out cell | Trajectory matcher MAE (discharges) |
 |---|---|
 | B0005 | 7.1 |
-| B0006 | 51.1 |
-| B0007 | 17.5 |
-| B0018 | 6.5 |
+| B0006 | 48.8 |
+| B0007 | 17.1 |
+| B0018 | 5.3 |
 
 ## Conditions tested
 
@@ -91,7 +88,7 @@ Indicative RUL, from the reference-trajectory matcher scored leave-one-cell-out 
 - The 4 random-load cells the audit keeps (B0039, B0042–B0044), scored with the shipped model but never trained on.
 - Sensor noise added to a held-out cell's inputs: Gaussian voltage noise up to 20 mV and Gaussian current noise up to 5% of each sample's current.
 - The trained window and two narrower windows: 4.0–3.4 V (trained), 3.9–3.5 V and 3.8–3.6 V (tested at inference).
-- A model trained on each candidate window (4.0–3.4, 3.9–3.5, 3.8–3.6, 4.1–3.7, 3.7–3.4 V): judged on three held-out numbers at once — pooled MAE, random-load MAE and the worst single cell — no band holds all three under 3%; the shipped 4.0–3.4 V band's worst cell is 3.64% against 1.70% pooled.
+- A model trained on each candidate window (4.0–3.4, 3.9–3.5, 3.8–3.6, 4.1–3.7, 3.7–3.4 V): judged on three held-out numbers at once — pooled MAE, random-load MAE and the worst single cell — no band holds all three under 3%; the shipped 4.0–3.4 V band's worst cell is 8.25% against 2.20% pooled.
 
 ## Conditions NOT tested
 

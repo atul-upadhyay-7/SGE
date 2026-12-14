@@ -48,12 +48,6 @@ MODEL_INPUT_DEFINITIONS = {
     "vw_capacity_ratio":
         "window `vw_capacity_ah` over the cell's opening median of "
         "`vw_capacity_ah`",
-    "vw_capacity_per_amp":
-        "window `vw_capacity_ah` divided by `abs(current_mean)` "
-        "(scale-free; removes the 2 A versus 4 A rate difference)",
-    "vw_time_ratio":
-        "window `vw_time_s` over the cell's opening median of "
-        "`vw_time_s`",
     "vw_voltage_ratio":
         "window `vw_voltage_mean` over the cell's opening median of "
         "`vw_voltage_mean`",
@@ -62,16 +56,13 @@ MODEL_INPUT_DEFINITIONS = {
         "of `vw_dqdv_peak_height`",
 }
 
-# One description per raw input, including the normalisation input.
+# One description per raw input.
 RAW_INPUT_DESCRIPTIONS = {
     "vw_time_s": "seconds spent inside the 4.0-3.4 V window",
     "vw_capacity_ah": "charge delivered inside the window",
     "vw_voltage_mean": "mean cell voltage inside the window",
     "vw_dqdv_peak_v": "voltage of the IC (dQ/dV) peak inside the window",
-    "vw_dqdv_peak_height": "height of the IC peak",
-    "current_mean":
-        "mean current over the discharge; the one non-window input the "
-        "cell-relative normalisation needs",
+    "vw_dqdv_peak_height": "height of the smoothed IC peak",
 }
 
 
@@ -284,7 +275,6 @@ def render():
         "vw_voltage_mean": 3.71,
         "vw_dqdv_peak_v": 3.66,
         "vw_dqdv_peak_height": 0.012,
-        "current_mean": -2.0,
     }
 
     parts.append(
@@ -305,7 +295,7 @@ def render():
         )
         + "\n```\n"
         "\n"
-        "* `window_features` carries exactly the six names in the\n"
+        "* `window_features` carries the names in the\n"
         "  *Partial-window inputs* table above (`WINDOW_FEATURES` plus\n"
         "  `WINDOW_NORMALIZATION_INPUTS`), with units as listed.\n"
         "* `early_discharges` is the cell's opening discharges in order;\n"

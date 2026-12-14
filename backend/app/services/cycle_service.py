@@ -185,15 +185,39 @@ def _finite(value: object) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def _valid_capacity_threshold(
+    cycle_rows: list[tuple[dict, datetime]],
+) -> float:
+    """Half the median of positive cycle capacities (mirrors data_cleaning)."""
+    from statistics import median
+
+    caps = [
+        cap
+        for row, _ in cycle_rows
+        if (cap := _finite(row.get("capacity_ah"))) is not None and cap > 0.0
+    ]
+    if not caps:
+        return 0.0
+    return 0.5 * median(caps)
+
+
 def _reference_capacity(
     cycle_rows: list[tuple[dict, datetime]],
 ) -> float | None:
-    """The device's opening-cycle capacity, the baseline SoH is measured from."""
-    for row, _ in cycle_rows:
-        if int(row.get("cycle", 0)) == 1:
-            return _finite(row.get("capacity_ah"))
-    first = cycle_rows[0][0] if cycle_rows else None
-    return _finite(first.get("capacity_ah")) if first else None
+    """Median capacity of the first five valid discharges (matches training)."""
+    from statistics import median
+
+    min_cap = _valid_capacity_threshold(cycle_rows)
+    valid_caps = [
+        cap
+        for row, _ in cycle_rows
+        if (cap := _finite(row.get("capacity_ah"))) is not None
+        and cap > 0.0
+        and cap >= min_cap
+    ]
+    if not valid_caps:
+        return None
+    return float(median(valid_caps[:WINDOW_REFERENCE_WINDOW]))
 
 
 def _cycle_values(
@@ -247,7 +271,15 @@ async def _predictions(
     ``WINDOW_MIN_REFERENCE_DISCHARGES`` cycles cannot be baselined: every cycle
     is refused rather than scored from a guess.
     """
-    opening = [row for row, _ in cycle_rows[:WINDOW_REFERENCE_WINDOW]]
+    min_cap = _valid_capacity_threshold(cycle_rows)
+    opening = [
+        row
+        for row, _ in cycle_rows
+        if _window_complete(row)
+        and (cap := _finite(row.get("capacity_ah"))) is not None
+        and cap > 0.0
+        and cap >= min_cap
+    ][:WINDOW_REFERENCE_WINDOW]
 
     if len(opening) < WINDOW_MIN_REFERENCE_DISCHARGES:
         return [], len(cycle_rows)

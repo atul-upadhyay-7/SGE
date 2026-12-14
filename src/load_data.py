@@ -229,23 +229,46 @@ def _voltage_window_features(
     window_v_mean = float(v_win.mean())
 
     # dQ/dV: capacity derivative with respect to voltage.
-    # The peak position and height encode the phase transition
-    # voltage and its sharpness, both of which shift with ageing.
-    dv = np.diff(v_win)
+    # Resample cumulative Q(V) onto a uniform voltage grid and smooth
+    # before differentiating so flat-plateau ADC noise cannot spike
+    # dQ/dV by orders of magnitude.
     dq = i_mid * dt / 3600.0  # Ah per step
+    q_cum = np.concatenate(([0.0], np.cumsum(dq)))
+    v_span = float(v_win.max() - v_win.min())
 
-    # Avoid division by zero in flat-voltage regions
-    nonzero = np.abs(dv) > 1e-6
-    if nonzero.sum() < 3:
-        peak_v = np.nan
-        peak_height = np.nan
-    else:
-        dqdv = np.abs(dq[nonzero] / dv[nonzero])
-        v_mid = (v_win[:-1] + v_win[1:]) / 2
-        v_mid = v_mid[nonzero]
-        peak_idx = np.argmax(dqdv)
+    if len(v_win) >= 12 and v_span >= 0.05:
+        order = np.argsort(v_win)
+        v_sorted = v_win[order]
+        q_sorted = q_cum[order]
+        n_bins = min(25, max(5, len(v_win) // 3))
+        v_grid = np.linspace(v_sorted[0], v_sorted[-1], n_bins)
+        q_grid = np.interp(v_grid, v_sorted, q_sorted)
+        if len(q_grid) >= 5:
+            q_smooth = q_grid.copy()
+            q_smooth[1:-1] = (
+                0.25 * q_grid[:-2] + 0.5 * q_grid[1:-1] + 0.25 * q_grid[2:]
+            )
+        else:
+            q_smooth = q_grid
+        dv_grid = np.diff(v_grid)
+        dqdv = np.abs(np.diff(q_smooth) / dv_grid)
+        v_mid = (v_grid[:-1] + v_grid[1:]) / 2.0
+        peak_idx = int(np.argmax(dqdv))
         peak_v = float(v_mid[peak_idx])
         peak_height = float(dqdv[peak_idx])
+    else:
+        dv = np.diff(v_win)
+        nonzero = np.abs(dv) > 1e-6
+        if nonzero.sum() < 3:
+            peak_v = np.nan
+            peak_height = np.nan
+        else:
+            dqdv = np.abs(dq[nonzero] / dv[nonzero])
+            v_mid = (v_win[:-1] + v_win[1:]) / 2
+            v_mid = v_mid[nonzero]
+            peak_idx = np.argmax(dqdv)
+            peak_v = float(v_mid[peak_idx])
+            peak_height = float(dqdv[peak_idx])
 
     return {
         "vw_time_s": float(window_time),

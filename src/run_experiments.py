@@ -50,7 +50,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from evaluation import build_model  # noqa: E402
+from evaluation import balanced_cell_weights, build_model  # noqa: E402
 from features import (  # noqa: E402
     FEATURES,
     drop_preregistered_constants,
@@ -358,8 +358,6 @@ NORM_BASE = {
 # (raw temperatures, currents, voltages) that does not transfer.
 NORM_FEATURES = [
     "vw_capacity_ratio",
-    "vw_capacity_per_amp",
-    "vw_time_ratio",
     "vw_dqdv_height_ratio",
     "vw_voltage_ratio",
     "voltage_mean_ratio",
@@ -411,20 +409,14 @@ def cell_relative_features(df, ref_window=REF_WINDOW):
         # contract. features.window_model_row ends at the same
         # 1.0 fallback for the same reason.
         ref = ref.replace(0.0, np.nan)
-        ref = ref.fillna(1.0)
+        if column != "vw_dqdv_peak_height":
+            ref = ref.fillna(1.0)
         df[new_name] = df[column] / ref
 
     df["temperature_rise"] = (
         df["temperature_mean"] - df["ambient_temperature"]
     )
     df["current_ratio"] = df["current_mean"] / df["nominal_current_a"]
-    # Explicit current-normalized window capacity: amp-hours the
-    # 4.0-3.4 V window holds per amp of discharge current. It
-    # removes the discharge-rate difference between groups (2 A in
-    # G1/G9 versus 4 A in G3) without touching the target.
-    df["vw_capacity_per_amp"] = (
-        df["vw_capacity_ah"] / df["current_mean"].abs()
-    )
 
     return df
 
@@ -446,8 +438,16 @@ def window_formula(df, ref_window=REF_WINDOW):
 
 
 def _model_mae_r2(train, test, features, model_name):
-    model = build_model(model_name)
-    model.fit(train[features], train[TARGET])
+    if model_name == "XGBoost" and list(features) == list(WINDOW_NORM_FEATURES):
+        model = build_model("WindowHybrid")
+        model.fit(
+            train[features],
+            train[TARGET],
+            sample_weight=balanced_cell_weights(train["cell_id"]),
+        )
+    else:
+        model = build_model(model_name)
+        model.fit(train[features], train[TARGET])
     pred = model.predict(test[features])
     return _mae(test[TARGET], pred), _r2(test[TARGET], pred)
 
@@ -625,8 +625,16 @@ def partial_transfer_predictions(df, ref_window=REF_WINDOW, cell="B0053"):
 
     for model_name in ("ElasticNet", "XGBoost"):
 
-        model = build_model(model_name)
-        model.fit(train[WINDOW_NORM_FEATURES], train[TARGET])
+        if model_name == "XGBoost":
+            model = build_model("WindowHybrid")
+            model.fit(
+                train[WINDOW_NORM_FEATURES],
+                train[TARGET],
+                sample_weight=balanced_cell_weights(train["cell_id"]),
+            )
+        else:
+            model = build_model(model_name)
+            model.fit(train[WINDOW_NORM_FEATURES], train[TARGET])
         out["predicted_" + model_name.lower()] = model.predict(
             test[WINDOW_NORM_FEATURES]
         )

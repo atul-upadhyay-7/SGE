@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -177,6 +177,21 @@ class Settings(BaseSettings):
     # report served by GET /validation/summary. Unset uses the repo
     # default (data/processed/validation/latest_validation.json).
     validation_report_path: str | None = None
+
+    @field_validator(
+        "admin_api_key",
+        "operator_api_key",
+        "viewer_api_key",
+        "rul_reference_path",
+        "validation_report_path",
+        mode="before",
+    )
+    @classmethod
+    def _empty_str_to_none(cls, value: object) -> object:
+        """Treat blank env/.env values as unset (``None``)."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     # --- Live stream (Phase 8) -------------------------------------------
     # The SSE endpoint and the in-process event bus behind it. On by

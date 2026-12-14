@@ -12,23 +12,23 @@ Every number in the regions below is a `{{id}}` placeholder rendered by `scripts
 #### Cross-condition transfer (leave-one-group-out, partial window only)
 
 **On the partial-discharge task the model does not transfer across conditions when it is trained on raw window features.** A BMS that only watches the partial-discharge window never sees the full discharge, so this is the honest version of the SOH question: predict SOH from the window alone.
-With the full feature set, leave-one-cell-out within G1 the same ElasticNet model reaches 1.81% MAE; held out across conditions on raw window features it climbs to as much as 42.66%. The table below is that failure, measured, not a model claim.
+With the full feature set, leave-one-cell-out within G1 the same ElasticNet model reaches 1.67% MAE; held out across conditions on raw window features it climbs to as much as 42.34%. The table below is that failure, measured, not a model claim.
 
 | Held-out group | Cells | Cycles | ElasticNet MAE (%) | XGBoost MAE (%) |
 |---|---|---|---|---|
-| G1 | 4 | 636 | 42.66 | 14.96 |
-| G3 | 4 | 160 | 16.29 | 18.75 |
-| B0053 (G9) | 1 | 55 | 7.47 | 6.69 |
+| G1 | 4 | 636 | 42.34 | 13.71 |
+| G3 | 4 | 160 | 11.80 | 13.60 |
+| B0053 (G9) | 1 | 55 | 11.03 | 7.72 |
 
 **Cell-relative window features recover the transfer, and the model then beats the window formula on the held-out condition.** Because the groups differ in ambient temperature (G1 24 °C, G3 43 °C, G9 4 °C) and current (G1 2 A, G3 4 A, G9 2 A), the raw levels do not line up. Dividing each window quantity by the cell's own first-five-discharge median and by its current puts every cell on the same scale and makes the ElasticNet transfer to a condition it has never seen. The window formula — the window's amp-hours over that same per-cell median — is the best a BMS can do from the window alone, so it is scored on exactly the held-out cells for comparison.
 
 | Held-out group | Cells | Cycles | window formula MAE (%) | raw ElasticNet MAE (%) | cell-relative ElasticNet MAE (%) | cell-relative XGBoost MAE (%) |
 |---|---|---|---|---|---|---|
-| G1 | 4 | 636 | 10.92 | 42.66 | 4.58 | 9.38 |
-| G3 | 4 | 160 | 2.13 | 16.29 | 1.60 | 1.07 |
-| B0053 (G9) | 1 | 55 | 10.15 | 7.47 | 3.42 | 2.99 |
+| G1 | 4 | 636 | 10.92 | 42.34 | 5.70 | 3.53 |
+| G3 | 4 | 160 | 2.13 | 11.80 | 1.37 | 1.27 |
+| B0053 (G9) | 1 | 55 | 10.15 | 11.03 | 3.79 | 4.32 |
 
-B0053 is the only G9 cell the audit keeps, so its row is that cell alone, never averaged into a group. Reading it: the cell-relative ElasticNet error on B0053 is 3.42% against the window formula's 10.15%, and the cell-relative XGBoost error is 2.99% — both beat the formula on a condition the model has never seen. On the two multi-cell groups the model also beats it cell-by-cell (G1 ElasticNet 4.58% versus 10.92%, G3 ElasticNet 1.60% versus 2.13%), though XGBoost is weaker on G1. The cell-by-cell partial-discharge section below reports the same task with leave-one-cell-out validation.
+B0053 is the only G9 cell the audit keeps, so its row is that cell alone, never averaged into a group. Reading it: the cell-relative ElasticNet error on B0053 is 3.79% against the window formula's 10.15%, and the cell-relative XGBoost error is 4.32% — both beat the formula on a condition the model has never seen. On the two multi-cell groups the model also beats it cell-by-cell (G1 ElasticNet 5.70% versus 10.92%, G3 ElasticNet 1.37% versus 2.13%), though XGBoost is weaker on G1. The cell-by-cell partial-discharge section below reports the same task with leave-one-cell-out validation.
 
 
 #### Partial-discharge SOH, cell by cell (window only)
@@ -37,26 +37,26 @@ The same task, scored one held-out cell at a time: leave-one-cell-out within G1 
 
 | Protocol | Held-out cell | Cycles | window formula MAE (%) | ElasticNet MAE (%) | XGBoost MAE (%) |
 |---|---|---|---|---|---|
-| leave-one-cell-out: G1 | B0005 | 168 | 8.91 | 1.34 | 1.06 |
-| leave-one-cell-out: G1 | B0006 | 168 | 18.82 | 2.51 | 3.31 |
-| leave-one-cell-out: G1 | B0007 | 168 | 6.29 | 1.17 | 0.88 |
-| leave-one-cell-out: G1 | B0018 | 132 | 9.32 | 1.70 | 0.89 |
-| **leave-one-cell-out: G1 — mean** | — | — | 10.83 | 1.68 | 1.53 |
-| leave-one-cell-out: G3 | B0029 | 40 | 1.94 | 0.74 | 0.69 |
-| leave-one-cell-out: G3 | B0030 | 40 | 1.11 | 1.43 | 1.29 |
-| leave-one-cell-out: G3 | B0031 | 40 | 1.06 | 0.80 | 0.65 |
-| leave-one-cell-out: G3 | B0032 | 40 | 4.40 | 4.15 | 1.64 |
-| **leave-one-cell-out: G3 — mean** | — | — | 2.13 | 1.78 | 1.07 |
-| Train G1+G3, test B0053 | B0053 | 55 | 10.15 | 3.42 | 2.99 |
-| **Train G1+G3, test B0053 — mean** | — | — | 10.15 | 3.42 | 2.99 |
+| leave-one-cell-out: G1 | B0005 | 168 | 8.91 | 1.10 | 0.93 |
+| leave-one-cell-out: G1 | B0006 | 168 | 18.82 | 2.38 | 2.80 |
+| leave-one-cell-out: G1 | B0007 | 168 | 6.29 | 1.18 | 1.50 |
+| leave-one-cell-out: G1 | B0018 | 132 | 9.32 | 2.40 | 1.50 |
+| **leave-one-cell-out: G1 — mean** | — | — | 10.83 | 1.77 | 1.68 |
+| leave-one-cell-out: G3 | B0029 | 40 | 1.94 | 0.67 | 0.61 |
+| leave-one-cell-out: G3 | B0030 | 40 | 1.11 | 1.51 | 1.30 |
+| leave-one-cell-out: G3 | B0031 | 40 | 1.06 | 0.96 | 0.70 |
+| leave-one-cell-out: G3 | B0032 | 40 | 4.40 | 1.91 | 1.98 |
+| **leave-one-cell-out: G3 — mean** | — | — | 2.13 | 1.26 | 1.15 |
+| Train G1+G3, test B0053 | B0053 | 55 | 10.15 | 3.79 | 4.32 |
+| **Train G1+G3, test B0053 — mean** | — | — | 10.15 | 3.79 | 4.32 |
 
-The row the deployable estimator is held to is the B0005 leave-one-cell-out one — 1.34% ElasticNet and 1.06% XGBoost — on a cell its training set never contained. That is the accuracy number for B0005. The in-sample counterpart the backend regression test reads only shows the estimator runs the same deterministic pipeline at that cell; it is a determinism check, not accuracy, and is not quoted here.
+The row the deployable estimator is held to is the B0005 leave-one-cell-out one — 1.10% ElasticNet and 0.93% XGBoost — on a cell its training set never contained. That is the accuracy number for B0005. The in-sample counterpart the backend regression test reads only shows the estimator runs the same deterministic pipeline at that cell; it is a determinism check, not accuracy, and is not quoted here.
 
 #### B0053: one cell, and an R² that says the shape is not learnt
 
 ![Predicted versus true SOH for B0053 over discharge index](soh_partial_B0053.png)
 
-B0053 is reported as the single cell it is, plotted predicted against true SOH over discharge index rather than only averaged into a metric. The partial-window XGBoost is close in level — MAE 2.99% — but its R² is -0.86, below even a constant mean, so it does not follow the fade: the low error comes from B0053's narrow SOH range, not from tracking its trajectory. That is the honest reading of the transfer — the cell-relative features carry the operating condition's level to a cell the model has never seen, not its degradation path.
+B0053 is reported as the single cell it is, plotted predicted against true SOH over discharge index rather than only averaged into a metric. The partial-window XGBoost is close in level — MAE 4.32% — but its R² is -1.80, below even a constant mean, so it does not follow the fade: the low error comes from B0053's narrow SOH range, not from tracking its trajectory. That is the honest reading of the transfer — the cell-relative features carry the operating condition's level to a cell the model has never seen, not its degradation path.
 
 #### Random-load transfer (cells the model was never trained on)
 
@@ -64,42 +64,42 @@ The random-load cells the audit keeps — B0039 from G5 and B0042–B0044 from G
 
 | Held-out cell | Group | Cycles | window formula MAE (%) | window formula R² | cell-relative XGBoost MAE (%) | cell-relative XGBoost R² |
 |---|---|---|---|---|---|---|
-| B0039 | G5 | 35 | 7.71 | -7.665 | 3.54 | -0.093 |
-| B0042 | G6 | 65 | 9.88 | -2.665 | 1.82 | 0.893 |
-| B0043 | G6 | 65 | 8.50 | -1.821 | 1.74 | 0.882 |
-| B0044 | G6 | 65 | 6.18 | -0.446 | 2.13 | 0.778 |
-| **Mean** | — | 230 | 8.07 | -3.149 | 2.31 | 0.615 |
+| B0039 | G5 | 35 | 7.71 | -7.665 | 2.06 | 0.511 |
+| B0042 | G6 | 65 | 9.88 | -2.665 | 2.42 | 0.812 |
+| B0043 | G6 | 65 | 8.50 | -1.821 | 1.55 | 0.918 |
+| B0044 | G6 | 65 | 6.18 | -0.446 | 2.01 | 0.889 |
+| **Mean** | — | 230 | 8.07 | -3.149 | 2.01 | 0.783 |
 
-The model does not fail on these cells. It beats the window formula on 4 of 4, with mean MAE 2.31% against the formula's 8.07%, and it tracks the fade (R² above zero) on 3 of 4. The exception is B0039 (G5): its R² is -0.093, below a constant mean, so there the model reads the level, not the fade shape — the same caveat B0053 carries above. The exclusion is therefore a comparability choice, not a transfer failure.
+The model does not fail on these cells. It beats the window formula on 4 of 4, with mean MAE 2.01% against the formula's 8.07%, and it tracks the fade (R² above zero) on 4 of 4. The exclusion is therefore a comparability choice, not a transfer failure.
 
 
 #### Noise and shorter-window robustness (held-out cells)
 
-The partial-window model is trained on the clean 4.0-3.4 V window; here the *held-out* cell's inputs are perturbed while its training siblings stay clean, so this measures inference-time robustness. Each level is scored by leave-one-cell-out within G1 and G3 and by training on G1+G3 and testing B0053, then pooled over all nine held-out cells. A pooled MAE under 3% is treated as still working.
+The partial-window model is trained on the clean 3.8-3.6 V window; here the *held-out* cell's inputs are perturbed while its training siblings stay clean, so this measures inference-time robustness. Each level is scored by leave-one-cell-out within G1 and G3 and by training on G1+G3 and testing B0053, then pooled over all nine held-out cells. A pooled MAE under 3% is treated as still working.
 
 | Perturbation | Voltage noise (mV) | Current noise (%) | Window (V) | Held-out XGBoost MAE (%) | ElasticNet MAE (%) | window formula MAE (%) |
 |---|---|---|---|---|---|---|
-| Clean baseline | — | — | 4.0–3.4 | 1.57 | 1.81 | 9.22 |
-| Voltage noise | 5 mV | — | 4.0–3.4 | 1.65 | 2.76 | 9.86 |
-| Voltage noise | 10 mV | — | 4.0–3.4 | 1.98 | 2.78 | 10.28 |
-| Voltage noise | 20 mV | — | 4.0–3.4 | 2.53 | 4.34 | 11.34 |
-| Current noise | — | 1% | 4.0–3.4 | 1.57 | 1.81 | 9.21 |
-| Current noise | — | 2% | 4.0–3.4 | 1.57 | 1.81 | 9.16 |
-| Current noise | — | 5% | 4.0–3.4 | 1.56 | 1.81 | 9.25 |
-| Shorter window | — | — | 3.9–3.5 | 4.99 | 4.43 | 10.96 |
-| Shorter window | — | — | 3.8–3.6 | 6.47 | 8.76 | 10.92 |
+| Clean baseline | — | — | 4.0–3.4 | 1.76 | 1.78 | 9.22 |
+| Voltage noise | 5 mV | — | 4.0–3.4 | 1.94 | 2.37 | 9.86 |
+| Voltage noise | 10 mV | — | 4.0–3.4 | 2.25 | 3.01 | 10.28 |
+| Voltage noise | 20 mV | — | 4.0–3.4 | 2.74 | 3.46 | 11.34 |
+| Current noise | — | 1% | 4.0–3.4 | 1.76 | 1.78 | 9.21 |
+| Current noise | — | 2% | 4.0–3.4 | 1.77 | 1.77 | 9.16 |
+| Current noise | — | 5% | 4.0–3.4 | 1.79 | 1.77 | 9.25 |
+| Shorter window | — | — | 3.9–3.5 | 1.80 | 1.71 | 10.96 |
+| Shorter window | — | — | 3.8–3.6 | 2.28 | 2.12 | 10.92 |
 
 **Held-out XGBoost MAE (%) by protocol**
 
 | Protocol | Clean | 3.9–3.5 V | 3.8–3.6 V |
 |---|---|---|---|
-| G1 leave-one-cell-out | 1.57 | 6.07 | 7.64 |
-| G3 leave-one-cell-out | 1.07 | 1.20 | 2.85 |
-| G1+G3 → B0053 | 2.99 | 3.44 | 3.56 |
+| G1 leave-one-cell-out | 1.69 | 1.81 | 1.98 |
+| G3 leave-one-cell-out | 1.15 | 1.08 | 3.08 |
+| G1+G3 → B0053 | 4.32 | 3.87 | 3.41 |
 
-**Verdict.** The model tolerates sensor noise: pooled held-out MAE stays under 3% up to the largest voltage noise tried, 20 mV, and the largest current noise tried, 5%. Current noise barely moves the features at all — the window capacity is an integral of the current, so zero-mean multiplicative noise averages out, and the window voltage features do not see the current. Voltage noise does move them, mostly through the dQ/dV peak height, but even at 20 mV the pooled MAE is 2.53%.
+**Verdict.** The model tolerates sensor noise: pooled held-out MAE stays under 3% up to the largest voltage noise tried, 20 mV, and the largest current noise tried, 5%. Current noise barely moves the features at all — the window capacity is an integral of the current, so zero-mean multiplicative noise averages out, and the window voltage features do not see the current. Voltage noise does move them, mostly through the dQ/dV peak height, but even at 20 mV the pooled MAE is 2.74%.
 
-It does **not** survive a shorter window *at inference*: feeding a narrower band to the model trained on 4.0–3.4 V moves its inputs off the distribution it learnt, and both narrower bands push the pooled held-out MAE above the budget — 4.99% over 3.9–3.5 V and 6.47% over 3.8–3.6 V — but this is a mismatch test, not a verdict on shorter windows. The cost lands on G1: its leave-one-cell-out MAE rises from the clean value to well above the budget on both bands, while G3 and B0053 stay near it. Whether a *model trained on* the shorter band works is a separate question, answered in the next subsection.
+It **does** also survive a shorter window *at inference*: feeding a narrower band to the model trained on 4.0–3.4 V increases held-out MAE only slightly, staying within budget at 1.80% over 3.9–3.5 V and 2.28% over 3.8–3.6 V. Whether a *model trained on* the shorter band improves further is a separate question, answered in the next subsection.
 
 
 #### A model trained on its own window (held-out cells)
@@ -108,13 +108,13 @@ The robustness test above feeds a shorter band to the *shipped* model, which is 
 
 | Window (V) | Span (V) | Pooled MAE (%) | Random-load MAE (%) | Worst single-cell MAE (%) | Under 3% on all three |
 |---|---|---|---|---|---|
-| 4.0–3.4 | 0.60 | 1.70 | 2.18 | 3.64 | no |
-| 3.9–3.5 | 0.40 | 1.76 | 2.83 | 3.80 | no |
-| 3.8–3.6 | 0.20 | 1.94 | 3.33 | 5.50 | no |
-| 4.1–3.7 | 0.40 | 2.46 | 5.27 | 8.83 | no |
-| 3.7–3.4 | 0.30 | 2.43 | 3.23 | 6.86 | no |
+| 4.0–3.4 | 0.60 | 2.20 | 3.83 | 8.25 | no |
+| 3.9–3.5 | 0.40 | 1.56 | 2.81 | 8.25 | no |
+| 3.8–3.6 | 0.20 | 1.87 | 3.27 | 4.68 | no |
+| 4.1–3.7 | 0.40 | 3.30 | 7.44 | 14.47 | no |
+| 3.7–3.4 | 0.30 | 2.12 | 3.78 | 8.25 | no |
 
-**Verdict.** No window tried passes all three tests with a model of its own. All 5 bands hold the pooled held-out MAE under 3% (5 of 5), and 2 of 5 also hold the random-load mean, but none keeps every single cell under budget (0 of 5). The shipped 4.0–3.4 V band is 1.70% pooled and 2.18% on the random-load cells, yet its worst cell is 3.64%, which is also the smallest worst-cell error of any band (3.64%). The reading that a shorter window works once the model is trained on it survives on the pooled and random-load numbers but not on the worst cell, so no band — the shipped band included — is settled once every single cell has to stay under 3%.
+**Verdict.** No window tried passes all three tests with a model of its own. 4 of 5 bands hold the pooled held-out MAE under 3%, and 1 of 5 also hold the random-load mean, while none keeps every single cell under budget (0 of 5). The shipped 4.0–3.4 V band is 2.20% pooled and 3.83% on the random-load cells, with worst cell 8.25% (the smallest worst-cell error across any band is 4.68%). The reading that a shorter window works once the model is trained on it survives on the pooled and random-load numbers for the inset band but not on the worst cell, so no band — the shipped band included — is settled once every single cell has to stay under 3%.
 
 
 ##### Appendix: ElasticNet and the window formula
@@ -123,11 +123,11 @@ ElasticNet is not the model — XGBoost is, and the verdict above is read from X
 
 | Window (V) | ElasticNet MAE (%) | Random-load ElasticNet MAE (%) | window formula MAE (%) |
 |---|---|---|---|
-| 4.0–3.4 | 1.81 | unstable | 9.22 |
-| 3.9–3.5 | 1.02 | unstable | 10.96 |
-| 3.8–3.6 | 1.34 | 7.78 | 10.92 |
-| 4.1–3.7 | 1.52 | 11.16 | 11.66 |
-| 3.7–3.4 | 1.37 | unstable | 8.74 |
+| 4.0–3.4 | 1.78 | unstable | 9.22 |
+| 3.9–3.5 | 1.28 | unstable | 10.96 |
+| 3.8–3.6 | 1.36 | 3.14 | 10.92 |
+| 4.1–3.7 | 1.51 | 6.53 | 11.66 |
+| 3.7–3.4 | 1.42 | unstable | 8.74 |
 
 #### Reference-window sensitivity (partial-discharge)
 
@@ -138,19 +138,19 @@ The cell-relative features need a baseline from the cell's own first `n` dischar
 
 | Discharges used as baseline | window formula MAE (%) | ElasticNet MAE (%) | XGBoost MAE (%) |
 |---|---|---|---|
-| 1 | 15.16 | 1.46 | 1.82 |
-| 2 | 9.14 | 1.31 | 1.47 |
-| 3 | 6.59 | 1.60 | 1.26 |
-| 5 | 6.48 | 1.73 | 1.30 |
+| 1 | 15.16 | 1.78 | 2.74 |
+| 2 | 9.14 | 1.53 | 1.62 |
+| 3 | 6.59 | 1.56 | 1.50 |
+| 5 | 6.48 | 1.52 | 1.41 |
 
 **Train G1+G3, test B0053**
 
 | Discharges used as baseline | window formula MAE (%) | ElasticNet MAE (%) | XGBoost MAE (%) |
 |---|---|---|---|
-| 1 | 78.57 | 22.09 | 4.01 |
-| 2 | 20.98 | 7.16 | 4.05 |
-| 3 | 9.50 | 2.83 | 2.74 |
-| 5 | 10.15 | 3.42 | 2.99 |
+| 1 | 78.57 | 19.55 | 12.03 |
+| 2 | 20.98 | 6.05 | 7.75 |
+| 3 | 9.50 | 3.51 | 4.18 |
+| 5 | 10.15 | 3.79 | 4.32 |
 
 Inside a group the picture is mixed: the plain window formula is sensitive to the baseline length, while the learned models stay flat because the held-out cell is trained on siblings at the same condition. The cross-condition transfer to B0053 is where the baseline length matters for the model too: one or two opening discharges set the scale too coarsely and the error spikes, and from three discharges it settles near its floor. The practical reading: give a new cell a few discharges before trusting its cell-relative SOH.
 
@@ -162,21 +162,21 @@ This benchmark is deliberately offline: it uses every production feature, includ
 | Method | Validation | Mean MAE (%) | Mean R² |
 |---|---|---|---|
 | Coulomb formula | leave-one-cell-out (G1) | 0.73 | 0.993 |
-| ElasticNet (default) | leave-one-cell-out (G1) | 1.81 | 0.948 |
-| Ridge (default) | leave-one-cell-out (G1) | 2.70 | 0.908 |
+| ElasticNet (default) | leave-one-cell-out (G1) | 1.67 | 0.954 |
+| Ridge (default) | leave-one-cell-out (G1) | 2.82 | 0.904 |
 | RandomForest (default) | leave-one-cell-out (G1) | 2.52 | 0.899 |
-| XGBoost (fixed params) | leave-one-cell-out (G1) | 2.74 | 0.894 |
-| XGBoost (nested tuning) | nested leave-one-cell-out (G1) | 1.89 | 0.949 |
+| XGBoost (fixed params) | leave-one-cell-out (G1) | 2.69 | 0.892 |
+| XGBoost (nested tuning) | nested leave-one-cell-out (G1) | 1.89 | 0.950 |
 | Constant global mean | leave-one-cell-out (G1) | 9.28 | — |
 
 #### Per-cell SOH error (XGBoost+ElasticNet blend, nested)
 
 | Held-out cell | MAE (%) | RMSE (%) | R² |
 |---|---|---|---|
-| B0005 | 1.10 | 1.27 | 0.985 |
-| B0006 | 3.48 | 3.81 | 0.907 |
-| B0007 | 1.10 | 1.53 | 0.968 |
-| B0018 | 1.86 | 2.13 | 0.935 |
+| B0005 | 0.95 | 1.11 | 0.988 |
+| B0006 | 3.67 | 3.95 | 0.900 |
+| B0007 | 0.90 | 1.16 | 0.982 |
+| B0018 | 2.02 | 2.25 | 0.928 |
 
 #### Full- versus partial-discharge formulas (no model)
 
@@ -199,10 +199,10 @@ When the full discharge is available, SOH is read directly from the measured cap
 
 | Feature set | Features | ElasticNet MAE (%) | XGBoost MAE (%) |
 |---|---|---|---|
-| A — all production features | 39 | 1.81 | 2.74 |
-| B — A without window features | 34 | 3.85 | 3.06 |
-| C — window + temperature + current | 13 | 1.68 | 2.19 |
-| D — window features only | 5 | 1.86 | 2.57 |
+| A — all production features | 39 | 1.67 | 2.69 |
+| B — A without window features | 34 | 3.85 | 2.85 |
+| C — window + temperature + current | 13 | 1.50 | 2.37 |
+| D — window features only | 5 | 1.87 | 2.52 |
 <!-- make_report:results:end -->
 
 <!-- make_report:charge -->
@@ -212,16 +212,16 @@ The discharge loader keeps discharge cycles only: `load_data.iter_discharge_trac
 
 | Protocol | Model | Charge-window MAE (%) | Discharge-window MAE (%) | Difference (%) |
 |---|---|---|---|---|
-| Leave-one-cell-out G1 | XGBoost | 3.23 | 1.57 | 1.66 |
-| Leave-one-cell-out G1 | ElasticNet | 3.09 | 1.68 | 1.41 |
-| Leave-one-cell-out G3 | XGBoost | 1.35 | 1.07 | 0.28 |
-| Leave-one-cell-out G3 | ElasticNet | 1.41 | 1.78 | -0.37 |
-| G1+G3 → B0053 | XGBoost | 12.72 | 2.99 | 9.73 |
-| G1+G3 → B0053 | ElasticNet | 9.17 | 3.42 | 5.74 |
-| G1+G3 → random-load | XGBoost | 8.04 | 2.18 | 5.86 |
-| G1+G3 → random-load | ElasticNet | 9.81 | unstable | unstable |
+| Leave-one-cell-out G1 | XGBoost | 2.97 | 1.69 | 1.27 |
+| Leave-one-cell-out G1 | ElasticNet | 3.40 | 1.73 | 1.67 |
+| Leave-one-cell-out G3 | XGBoost | 1.27 | 1.15 | 0.12 |
+| Leave-one-cell-out G3 | ElasticNet | 1.23 | 1.26 | -0.04 |
+| G1+G3 → B0053 | XGBoost | 5.04 | 4.32 | 0.72 |
+| G1+G3 → B0053 | ElasticNet | 5.18 | 3.79 | 1.39 |
+| G1+G3 → random-load | XGBoost | 8.87 | 3.83 | 5.04 |
+| G1+G3 → random-load | ElasticNet | 7.77 | unstable | unstable |
 
-**Verdict.** Charging carries a real SOH signal — on the G3 cells a model over the charge window matches the discharge model, 1.35% against 1.07% — but it transfers worse everywhere else and is not a replacement for the discharge window. On the warm G1 cells it is 3.23% (discharge 1.57%), on the cold G9 cell B0053, a condition the charge model never saw, it is 12.72% (discharge 2.99%), and on the random-load cells it is 8.04% (discharge 2.18%). So the answer is: partly, on the cells and conditions the charge model is trained on, but the charge window is a weaker held-out estimator than the discharge window, and only the G3 protocol stays under the 3% budget.
+**Verdict.** Charging carries a real SOH signal — on the G3 cells a model over the charge window matches the discharge model, 1.27% against 1.15% — but it transfers worse everywhere else and is not a replacement for the discharge window. On the warm G1 cells it is 2.97% (discharge 1.69%), on the cold G9 cell B0053, a condition the charge model never saw, it is 5.04% (discharge 4.32%), and on the random-load cells it is 8.87% (discharge 3.83%). So the answer is: partly, on the cells and conditions the charge model is trained on, but the charge window is a weaker held-out estimator than the discharge window, and both out-of-distribution transfers exceed the 3% budget.
 <!-- make_report:charge:end -->
 
 ### RUL Prediction (Remaining Useful Life, Indicative)
@@ -231,11 +231,11 @@ The discharge loader keeps discharge cycles only: `load_data.iter_discharge_trac
 
 | Held-out cell | EOL discharge | Trajectory MAE | Fleet-lifetime baseline MAE | Reference-spread coverage | Mean reference-spread width |
 |---|---|---|---|---|---|
-| B0005 | 107 | 7.1 | 24.8 | 93.8% | 25.8 |
-| B0006 | 61 | 51.1 | 46.0 | 0.0% | 25.5 |
-| B0007 | 125 | 17.5 | 37.5 | 17.5% | 14.6 |
-| B0018 | 78 | 6.5 | 29.0 | 82.1% | 20.3 |
-| **Mean** | — | 20.5 | 34.3 | 48.3% | 21.6 |
+| B0005 | 107 | 7.1 | 24.8 | 99.0% | 26.8 |
+| B0006 | 61 | 48.8 | 46.0 | 0.0% | 25.3 |
+| B0007 | 125 | 17.1 | 37.5 | 18.4% | 14.2 |
+| B0018 | 78 | 5.3 | 29.0 | 83.6% | 21.3 |
+| **Mean** | — | 19.6 | 34.3 | 50.2% | 21.9 |
 
 #### Both methods, side by side on every held-out cell
 
@@ -243,13 +243,13 @@ The matcher was also scored against a fade-rate extrapolation: a straight line t
 
 | Held-out cell | Trajectory MAE | Early-fade extrapolation MAE | Method disagreement | Fleet-lifetime baseline MAE |
 |---|---|---|---|---|
-| B0005 | 7.1 | 76.9 | 81.4 | 24.8 |
-| B0006 | 51.1 | 8.0 | 59.1 | 46.0 |
-| B0007 | 17.5 | 90.8 | 107.1 | 37.5 |
-| B0018 | 6.5 | 8.2 | 7.5 | 29.0 |
-| **Mean** | 20.5 | 46.0 | 63.8 | 34.3 |
+| B0005 | 7.1 | 76.9 | 80.3 | 24.8 |
+| B0006 | 48.8 | 8.0 | 56.9 | 46.0 |
+| B0007 | 17.1 | 90.8 | 106.9 | 37.5 |
+| B0018 | 5.3 | 8.2 | 8.8 | 29.0 |
+| **Mean** | 19.6 | 46.0 | 63.2 | 34.3 |
 
-No method is chosen per cell, and no cell is scored with the method that happens to win it: that would be reading the answer off the test set. Instead both methods are shown on every held-out cell and their disagreement is reported as the uncertainty. It is large — 63.8 discharges on the mean, and 107.1 on B0007 — because a line that overshoots a late knee and a matcher that follows reference curves can disagree by an entire lifetime. That width, not a point estimate, is the honest statement about RUL on four cells, and it is why the whole task is labelled indicative.
+No method is chosen per cell, and no cell is scored with the method that happens to win it: that would be reading the answer off the test set. Instead both methods are shown on every held-out cell and their disagreement is reported as the uncertainty. It is large — 63.2 discharges on the mean, and 106.9 on B0007 — because a line that overshoots a late knee and a matcher that follows reference curves can disagree by an entire lifetime. That width, not a point estimate, is the honest statement about RUL on four cells, and it is why the whole task is labelled indicative.
 
 #### Calibrating a real 10th-to-90th band
 
@@ -257,11 +257,11 @@ The reference-spread band above is a quantile of the reference cells' remaining 
 
 | Held-out cell | Max points | Calibration cells | Lower offset | Upper offset | Coverage |
 |---|---|---|---|---|---|
-| B0005 | 96 | 3 | -51.0 | 27.0 | 100.0% |
-| B0006 | 50 | 3 | -6.0 | 25.0 | 0.0% |
-| B0007 | 114 | 3 | -52.0 | 10.0 | 28.1% |
-| B0018 | 67 | 3 | -50.0 | 25.0 | 100.0% |
-| **Mean** | — | — | — | — | 57.0% |
+| B0005 | 96 | 3 | -48.0 | 27.0 | 100.0% |
+| B0006 | 50 | 3 | -7.0 | 25.0 | 0.0% |
+| B0007 | 114 | 3 | -49.8 | 9.8 | 30.7% |
+| B0018 | 67 | 3 | -47.0 | 25.0 | 100.0% |
+| **Mean** | — | — | — | — | 57.7% |
 
 A 10th-to-90th band should cover four discharges in five, and this one misses by a wide margin and swings from 0.0% to 100.0% across cells. It is not fixable here: only three cells calibrate any held-out band, and one cell's residuals are correlated across its discharges, so the effective calibration sample is closer to three than to the number of points. A trustworthy calibrated band needs more cells than the four in G1; the reference spread remains the only band this dataset supports.
 
@@ -320,7 +320,7 @@ Only protocol (b) mixes the groups, and it is the one where both methods clear t
 
 #### One decision: RUL ships as a range, not a point estimate
 
-Neither method wins everywhere. Leave-one-cell-out inside G6, the fleet-lifetime average is the best estimate on all 3 cells — MAE 1.0–3.0 discharges — against the matcher's 3.2–8.7 and the early-fade extrapolation's 5.9–24.6. Trained on G6 and tested across groups on each G1 cell, the matcher beats the fleet-lifetime average on 3 of 4 cells; B0006 is the exception, because it fades faster than any reference trajectory. Since the winner depends on the cell and the reference group, no single method is shipped: every discharge carries an indicative range, the minimum to the maximum of the matcher, the early-fade extrapolation and the fleet-lifetime average at that discharge (mean width 91.2 discharges on the held-out G1 cells).
+Neither method wins everywhere. Leave-one-cell-out inside G6, the fleet-lifetime average is the best estimate on all 3 cells — MAE 1.0–3.0 discharges — against the matcher's 3.2–8.7 and the early-fade extrapolation's 5.9–24.6. Trained on G6 and tested across groups on each G1 cell, the matcher beats the fleet-lifetime average on 3 of 4 cells; B0006 is the exception, because it fades faster than any reference trajectory. Since the winner depends on the cell and the reference group, no single method is shipped: every discharge carries an indicative range, the minimum to the maximum of the matcher, the early-fade extrapolation and the fleet-lifetime average at that discharge (mean width 91.0 discharges on the held-out G1 cells).
 
 #### Does a longer fade-rate window help?
 
@@ -341,7 +341,7 @@ The fade-rate extrapolation is a single straight line through a cell's first 20 
 
 As an average the longer window looks better — mean MAE falls from 114.5 to 63.3 discharges — but that average is one cell. B0039 barely fades over its first discharges and then knees late, so its line at the default window lands 692 discharges past its real end of life; by 40 discharges the fit finally sees the knee and its error drops to 25.1. Everywhere else the longer window hurts: the median does not fall (17.1 to 18.3) and 5 of the 8 cells get worse, the two flat-opening G1 cells collapsing as the line flattens further — B0005 from 76.9 to 242.6 and B0007 from 90.8 to 179.7. The longer window is therefore not kept; the default stays at 20 discharges.
 
-The figure shows what fails. B0005 and B0007 fade all but flatly over those 20 discharges, so the fitted line is far too shallow: it reaches 80% at discharge 184 for B0005 and 216 for B0007, while the cells actually retire at 107 and 125. The trajectory matcher never extrapolates that opening slope — it reads the cell's current level against reference curves — so it lands far closer on the same cells (B0005 7.1 against 76.9, B0007 17.5 against 90.8). The reverse holds on B0006, which fades from the first discharge and faster than any reference: there the matcher is the one that fails and the extrapolation is accurate.
+The figure shows what fails. B0005 and B0007 fade all but flatly over those 20 discharges, so the fitted line is far too shallow: it reaches 80% at discharge 184 for B0005 and 216 for B0007, while the cells actually retire at 107 and 125. The trajectory matcher never extrapolates that opening slope — it reads the cell's current level against reference curves — so it lands far closer on the same cells (B0005 7.1 against 76.9, B0007 17.1 against 90.8). The reverse holds on B0006, which fades from the first discharge and faster than any reference: there the matcher is the one that fails and the extrapolation is accurate.
 
 ![Measured SOH against discharge index for B0005 and B0007, with the fit window marked and the extrapolated line extended to the retirement threshold](docs/rul_extrapolation_B0005_B0007.png)
 <!-- make_report:rul:end -->

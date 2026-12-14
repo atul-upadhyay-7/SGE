@@ -27,8 +27,7 @@ scored (see *Refusals* below).
 | `vw_capacity_ah` | ampere_hours | charge delivered inside the window |
 | `vw_voltage_mean` | volts | mean cell voltage inside the window |
 | `vw_dqdv_peak_v` | volts | voltage of the IC (dQ/dV) peak inside the window |
-| `vw_dqdv_peak_height` | ampere_hours_per_volt | height of the IC peak |
-| `current_mean` | amperes | mean current over the discharge; the one non-window input the cell-relative normalisation needs |
+| `vw_dqdv_peak_height` | ampere_hours_per_volt | height of the smoothed IC peak |
 
 ## Model inputs
 
@@ -40,8 +39,6 @@ model inputs, in the order the bundle stores them
 | Model input | Definition |
 |---|---|
 | `vw_capacity_ratio` | window `vw_capacity_ah` over the cell's opening median of `vw_capacity_ah` |
-| `vw_capacity_per_amp` | window `vw_capacity_ah` divided by `abs(current_mean)` (scale-free; removes the 2 A versus 4 A rate difference) |
-| `vw_time_ratio` | window `vw_time_s` over the cell's opening median of `vw_time_s` |
 | `vw_voltage_ratio` | window `vw_voltage_mean` over the cell's opening median of `vw_voltage_mean` |
 | `vw_dqdv_height_ratio` | window `vw_dqdv_peak_height` over the cell's opening median of `vw_dqdv_peak_height` |
 
@@ -57,10 +54,10 @@ is refused, because the baseline would be a guess.
 | Portable model | `models/soh_window_all.ubj` (UBJ) |
 | Joblib copy | `models/soh_window_all.joblib` |
 | Bundle metadata | `models/soh_window_all.json` |
-| Input features | `vw_capacity_ratio`, `vw_capacity_per_amp`, `vw_time_ratio`, `vw_voltage_ratio`, `vw_dqdv_height_ratio` |
+| Input features | `vw_capacity_ratio`, `vw_voltage_ratio`, `vw_dqdv_height_ratio` |
 | Target | `soh` (percent) |
 | Trained on | `B0005`, `B0006`, `B0007`, `B0018`, `B0029`, `B0030`, `B0031`, `B0032`, `B0053` |
-| Library versions | python 3.12.3, scikit-learn 1.7.1, xgboost 3.4.0 |
+| Library versions | python 3.12.16, scikit-learn 1.7.1, xgboost 3.4.0 |
 
 The three files are one model: the UBJ is what the estimator
 loads, the joblib is the reference serialisation the trainer
@@ -82,8 +79,7 @@ illustrative values:
     "vw_capacity_ah": 0.62,
     "vw_voltage_mean": 3.71,
     "vw_dqdv_peak_v": 3.66,
-    "vw_dqdv_peak_height": 0.012,
-    "current_mean": -2.0
+    "vw_dqdv_peak_height": 0.012
   },
   "early_discharges": [
     {
@@ -91,14 +87,13 @@ illustrative values:
       "vw_capacity_ah": 0.62,
       "vw_voltage_mean": 3.71,
       "vw_dqdv_peak_v": 3.66,
-      "vw_dqdv_peak_height": 0.012,
-      "current_mean": -2.0
+      "vw_dqdv_peak_height": 0.012
     }
   ]
 }
 ```
 
-* `window_features` carries exactly the six names in the
+* `window_features` carries the names in the
   *Partial-window inputs* table above (`WINDOW_FEATURES` plus
   `WINDOW_NORMALIZATION_INPUTS`), with units as listed.
 * `early_discharges` is the cell's opening discharges in order;

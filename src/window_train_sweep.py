@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE))
 
 ROOT = HERE.parent
 
-from evaluation import build_model  # noqa: E402
+from evaluation import balanced_cell_weights, build_model  # noqa: E402
 from features import (  # noqa: E402
     WINDOW_MODEL_FEATURES,
     WINDOW_REFERENCE_WINDOW,
@@ -256,8 +256,16 @@ def _score(rows, band, protocol, test, train):
 
     for model_name in ("ElasticNet", "XGBoost"):
 
-        model = build_model(model_name)
-        model.fit(train[list(WINDOW_MODEL_FEATURES)], train["soh"])
+        if model_name == "XGBoost":
+            model = build_model("WindowHybrid")
+            model.fit(
+                train[list(WINDOW_MODEL_FEATURES)],
+                train["soh"],
+                sample_weight=balanced_cell_weights(train["cell_id"]),
+            )
+        else:
+            model = build_model(model_name)
+            model.fit(train[list(WINDOW_MODEL_FEATURES)], train["soh"])
         predicted = model.predict(test[list(WINDOW_MODEL_FEATURES)])
 
         rows.append({

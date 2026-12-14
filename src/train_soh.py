@@ -43,6 +43,7 @@ from sklearn.model_selection import LeaveOneGroupOut, RandomizedSearchCV
 from evaluation import (
     MODEL_NAMES,
     BlendRegressor,
+    balanced_cell_weights,
     build_model,
     coulomb_baseline,
     loco_evaluate,
@@ -829,13 +830,15 @@ def main():
     # trains on everything EXCEPT the demo cells.
 
     DEMO_CELLS = {"B0005", "B0007", "B0018"}
-    demo_train = df[~df["cell_id"].isin(DEMO_CELLS)]
+    demo_train = df_all[~df_all["cell_id"].isin(DEMO_CELLS)]
 
     if len(demo_train) > 0 and len(demo_train["cell_id"].unique()) >= 1:
         demo_model = build_model("XGBoost")
+        demo_weights = balanced_cell_weights(demo_train["cell_id"])
         demo_model.fit(
             demo_train[features],
-            demo_train[TARGET]
+            demo_train[TARGET],
+            model__sample_weight=demo_weights,
         )
 
         demo_bundle = {
@@ -918,13 +921,25 @@ def _save_portable(
     prefix = Path(prefix)
     prefix.parent.mkdir(parents=True, exist_ok=True)
 
-    # Extract booster
-    booster = pipeline.named_steps["model"].get_booster()
-    booster.save_model(str(prefix) + ".ubj")
+    linear_base = None
 
-    # Extract imputer medians
-    imputer = pipeline.named_steps["imputer"]
-    medians = imputer.statistics_.tolist()
+    if hasattr(pipeline, "xgb_") and hasattr(pipeline, "base_"):
+        booster = pipeline.xgb_.get_booster()
+        medians = pipeline.imputer_.statistics_.tolist()
+        linear_base = {
+            "n_base": int(pipeline.n_base_),
+            "scaler_mean": pipeline.scaler_.mean_.tolist(),
+            "scaler_scale": pipeline.scaler_.scale_.tolist(),
+            "coef": pipeline.base_.coef_.tolist(),
+            "intercept": float(pipeline.base_.intercept_),
+            "clip_low": float(pipeline.clip_low),
+            "clip_high": float(pipeline.clip_high),
+        }
+    else:
+        booster = pipeline.named_steps["model"].get_booster()
+        medians = pipeline.named_steps["imputer"].statistics_.tolist()
+
+    booster.save_model(str(prefix) + ".ubj")
 
     meta = {
         "features": list(features),
@@ -937,6 +952,10 @@ def _save_portable(
             "python": platform.python_version(),
         },
     }
+
+    if linear_base is not None:
+
+        meta["linear_base"] = linear_base
 
     if feature_ranges is not None:
 

@@ -15,9 +15,10 @@ something real rather than memorising a cell identity.
 
 import numpy as np
 from joblib import Parallel, delayed
+from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import ElasticNet, LinearRegression, Ridge
+from sklearn.linear_model import ElasticNet, HuberRegressor, LinearRegression, Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -49,11 +50,14 @@ DEFAULT_PARAMS = {
     },
 
     "XGBoost": {
-        "n_estimators": 500,
-        "max_depth": 5,
-        "learning_rate": 0.03,
-        "subsample": 0.85,
-        "colsample_bytree": 0.85,
+        "n_estimators": 150,
+        "max_depth": 3,
+        "learning_rate": 0.04,
+        "min_child_weight": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.5,
+        "reg_lambda": 5.0,
         "objective": "reg:squarederror",
         "random_state": 42,
         "n_jobs": -1
@@ -70,6 +74,91 @@ _PARALLEL_MODELS = {"RandomForest", "XGBoost"}
 _SCALED_MODELS = {"Linear", "Ridge", "ElasticNet"}
 
 
+def balanced_cell_weights(cell_ids):
+    """Inverse-cycle-count sample weights normalized to unit mean.
+
+    Prevents long-lived cells (168 discharges) from dominating short-lived
+    or high-temperature cells (40-55 discharges) during training.
+    """
+    import pandas as pd
+
+    series = pd.Series(cell_ids)
+    counts = series.map(series.value_counts()).to_numpy(dtype=float)
+    weights = 1.0 / np.maximum(counts, 1.0)
+    return weights / weights.mean()
+
+
+class WindowHybridRegressor(BaseEstimator, RegressorMixin):
+    """Huber linear base + regularized shallow XGBoost residual model.
+
+    Trees alone cannot extrapolate below the lowest SOH seen in training and
+    overfit when cell counts are small. The Huber base extrapolates smoothly
+    along the capacity/voltage trend, while a shallow regularized XGBoost
+    corrects bounded nonlinearity on the residuals.
+    """
+
+    def __init__(
+        self,
+        n_base=2,
+        huber_alpha=0.0001,
+        max_depth=2,
+        n_estimators=40,
+        learning_rate=0.04,
+        min_child_weight=25,
+        reg_lambda=25.0,
+        reg_alpha=1.0,
+        subsample=0.8,
+        clip_low=0.0,
+        clip_high=105.0,
+        random_state=42,
+    ):
+        self.n_base = n_base
+        self.huber_alpha = huber_alpha
+        self.max_depth = max_depth
+        self.n_estimators = n_estimators
+        self.learning_rate = learning_rate
+        self.min_child_weight = min_child_weight
+        self.reg_lambda = reg_lambda
+        self.reg_alpha = reg_alpha
+        self.subsample = subsample
+        self.clip_low = clip_low
+        self.clip_high = clip_high
+        self.random_state = random_state
+
+    def fit(self, X, y, sample_weight=None):
+        y_arr = np.asarray(y, dtype=float)
+        self.imputer_ = SimpleImputer(strategy="median").fit(X)
+        X_imp = self.imputer_.transform(X)
+        self.n_base_ = min(int(self.n_base), X_imp.shape[1])
+        self.scaler_ = StandardScaler().fit(X_imp[:, : self.n_base_])
+        X_base = self.scaler_.transform(X_imp[:, : self.n_base_])
+
+        self.base_ = HuberRegressor(alpha=self.huber_alpha, max_iter=1000)
+        self.base_.fit(X_base, y_arr, sample_weight=sample_weight)
+        residual = y_arr - self.base_.predict(X_base)
+
+        self.xgb_ = XGBRegressor(
+            n_estimators=self.n_estimators,
+            max_depth=self.max_depth,
+            learning_rate=self.learning_rate,
+            min_child_weight=self.min_child_weight,
+            reg_lambda=self.reg_lambda,
+            reg_alpha=self.reg_alpha,
+            subsample=self.subsample,
+            objective="reg:squarederror",
+            random_state=self.random_state,
+            n_jobs=-1,
+        )
+        self.xgb_.fit(X_imp, residual, sample_weight=sample_weight)
+        return self
+
+    def predict(self, X):
+        X_imp = self.imputer_.transform(X)
+        X_base = self.scaler_.transform(X_imp[:, : self.n_base_])
+        pred = self.base_.predict(X_base) + self.xgb_.predict(X_imp)
+        return np.clip(pred, self.clip_low, self.clip_high)
+
+
 def build_model(name, **overrides):
     """
     Return an unfitted pipeline for a named estimator.
@@ -80,6 +169,9 @@ def build_model(name, **overrides):
 
     overrides are merged over the defaults for that name.
     """
+
+    if name == "WindowHybrid":
+        return WindowHybridRegressor(**overrides)
 
     if name not in DEFAULT_PARAMS:
 

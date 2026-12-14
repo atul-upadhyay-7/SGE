@@ -137,7 +137,7 @@ def test_input_outside_the_trained_window_is_refused(mean_voltage):
 def test_input_at_three_times_the_training_maximum_is_refused():
     """
     PHASE 3: the estimator input is range-checked against the model's
-    own training range. A discharge whose capacity-per-amp stands at
+    own training range. A discharge whose window capacity stands at
     three times the training maximum must come back as the refusal
     sentinel, not a scored number, because the model has no basis
     outside the range it was trained across.
@@ -152,7 +152,7 @@ def test_input_at_three_times_the_training_maximum_is_refused():
     )
 
     high = float(
-        meta["feature_ranges"]["vw_capacity_per_amp"][1]
+        meta["feature_ranges"]["vw_capacity_ratio"][1]
     )
 
     rows = _rows()
@@ -161,9 +161,9 @@ def test_input_at_three_times_the_training_maximum_is_refused():
 
     row = dict(rows.iloc[10])
 
-    current = abs(float(row["current_mean"]))
+    cap_ref = float(early["vw_capacity_ah"].median())
 
-    row["vw_capacity_ah"] = 3.0 * high * current
+    row["vw_capacity_ah"] = 3.0 * high * cap_ref
 
     got = estimator.predict_soh(row, early)
 
